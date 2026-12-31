@@ -1,8 +1,8 @@
 {
   "name": "Tristan Hessell",
-  "headline": "Software Engineering Manager",
+  "headline": "Lead AI Product Consultant",
   "location": "Sydney, Australia",
-  "summary": "Software engineering manager with a hands-on background building legal and analytics software.",
+  "summary": "AI product consultant with a background in engineering management and building legal and analytics software.",
   "links": [
     { "label": "LinkedIn", "url": "https://www.linkedin.com/in/tristan-hessell/" },
     { "label": "GitHub", "url": "https://github.com/tristanhessell" }
@@ -12,14 +12,24 @@
   },
   "experience": [
     {
+      "company": "ofcourse AI",
+      "logo": "ofcourse.svg",
+      "roles": [
+        { "title": "Lead AI Product Consultant", "start": "2026-11", "end": null, "highlights": [] }
+      ]
+    },
+    {
       "company": "Alteryx",
+      "logo": "alteryx.svg",
       "about": "Analytics software. Joined through its acquisition of Hyper Anna.",
       "roles": [
-        { "title": "Software Engineering Manager", "start": "2021-10", "end": null, "highlights": [] }
+        { "title": "Senior Software Engineering Manager", "start": "2025-03", "end": "2026-12", "highlights": [] },
+        { "title": "Software Engineering Manager", "start": "2021-10", "end": "2025-03", "highlights": [] }
       ]
     },
     {
       "company": "Hyper Anna",
+      "logo": "hyper-anna.svg",
       "about": "Sydney analytics startup, acquired by Alteryx in October 2021.",
       "roles": [
         { "title": "Senior Software Engineer", "start": "2020-07", "end": "2021-10", "highlights": [] }
@@ -27,6 +37,7 @@
     },
     {
       "company": "Smokeball",
+      "logo": "smokeball.svg",
       "about": "Legal and conveyancing software.",
       "roles": [
         { "title": "Senior Software Engineer", "start": "2019-01", "end": "2020-07", "highlights": [] },
@@ -56,6 +67,7 @@
   "education": [
     {
       "institution": "Curtin University",
+      "logo": "curtin.svg",
       "qualification": "Bachelor of Engineering, Software Engineering",
       "start": "2011",
       "end": "2014"

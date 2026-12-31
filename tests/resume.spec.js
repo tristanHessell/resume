@@ -65,7 +65,7 @@ for (const width of [320, 1440]) {
 
       await open.click();
       await expect(front).toBeInViewport();
-      await expect(card.getByText('Software Engineering Manager')).toBeVisible();
+      await expect(card.getByText('Lead AI Product Consultant')).toBeVisible();
       await expect(card.locator('.back')).toHaveJSProperty('inert', true);
       const heights = await card.locator('.face').evaluateAll((els) => els.map((el) => el.offsetHeight));
       expect(heights[0]).toBe(heights[1]);
@@ -126,6 +126,14 @@ test.describe('without JavaScript', () => {
     await expect(page.getByText('Theme')).toBeHidden();
     await expect(page.getByText('View as business card')).toBeHidden();
   });
+});
+
+test('every logo loads', async ({ page }) => {
+  await page.goto('./');
+  const widths = await page.locator('.logo').evaluateAll((imgs) =>
+    Promise.all(imgs.map((img) => img.decode().then(() => img.naturalWidth))));
+  expect(widths.length).toBeGreaterThan(0);
+  expect(widths.every((width) => width > 0)).toBe(true);
 });
 
 test('durations', () => {
