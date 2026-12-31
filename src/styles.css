@@ -116,7 +116,8 @@ h1 {
   cursor: pointer;
 }
 .button:hover { border-color: var(--accent); color: var(--accent); }
-.card-open { margin-top: 0.75rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem; }
+a.button { text-decoration: none; }
 
 /* Business card: printed colours, so it looks the same in both themes */
 .card-dialog {
@@ -235,17 +236,17 @@ h4 { font-size: 1.2rem; font-weight: 600; }
 }
 
 @media print {
-  :root, :root[data-theme] { color-scheme: light; --bg: #fff; font-size: 9.5pt; }
-  body { max-width: none; padding: 0; }
-  .theme, .skip, .card-open, .card-dialog { display: none; }
+  @page { margin: 14mm; }
+  :root, :root[data-theme] { color-scheme: light; --bg: #fff; font-size: 9pt; }
+  body { max-width: none; padding: 0; line-height: 1.4; }
+  .theme, .skip, .actions, .card-dialog, .earlier-belts { display: none; }
   h1 { margin-top: 0; font-size: 28pt; }
-  section { margin-top: 1.25rem; }
-  .job { padding-block: 0.75rem; }
+  section { margin-top: 1rem; }
+  .job { padding-block: 0.6rem; }
   .logo { print-color-adjust: exact; }
-  .entry { break-inside: avoid; }
-  h2, .company { break-after: avoid; }
-  /* Paper can't be expanded, so print the earlier belts either way */
-  .earlier-belts summary { display: none; }
-  .earlier-belts::details-content { display: block; content-visibility: visible; }
+  .logo:not(.wide) { width: 2.25rem; height: 2.25rem; }
+  .entry { margin-top: 0.6rem; break-inside: avoid; }
+  .belts { margin-top: 0.6rem; }
+  h2, .company:not(:last-child) { break-after: avoid; }
   .links a::after { content: ' (' attr(href) ')'; }
 }

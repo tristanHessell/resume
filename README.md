@@ -16,11 +16,15 @@ purple, brown or black, oldest first). The last one is always shown; the rest go
 "Earlier belts" list. A year alone works too, and `null` leaves the date off. `gym` is optional.
 A sport's own `gym` (`{ "name": …, "logo": … }`) shows a wide logo beside it, on a dark tile.
 
+`url` is where the site is published; link previews need it. Each build also makes the
+"Download PDF" file from the print styles, and `preview.png` (the image shown when the link is
+shared) from the front of the business card.
+
 ## Development
 
 ```sh
 npm install
-npx playwright install chromium   # once, for the tests
+npx playwright install chromium   # once, for the build and tests
 npm start                         # build and serve at http://localhost:4173
 npm test                          # accessibility, reflow, theme and keyboard checks
 ```
