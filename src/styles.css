@@ -201,6 +201,10 @@ h4 { font-size: 1.2rem; font-weight: 600; }
 .belt[data-belt='brown'] { --belt: #6b4226; }
 .belt[data-belt='black'] { --belt: #111; --tip: #c1272d; }
 .belt-name { display: block; font-size: 1.2rem; font-weight: 600; line-height: 1.3; }
+.earlier-belts { margin-top: 0.75rem; }
+.earlier-belts summary { width: fit-content; padding-block: 0.5rem; color: var(--accent); cursor: pointer; }
+.earlier-belts summary:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.earlier-belts .belts { margin-top: 0.5rem; }
 
 @media (min-width: 44rem) {
   .company, .entry { display: grid; grid-template-columns: 13rem 1fr; column-gap: 2rem; }
@@ -229,5 +233,8 @@ h4 { font-size: 1.2rem; font-weight: 600; }
   .job { padding-block: 0.75rem; }
   .entry { break-inside: avoid; }
   h2, .company { break-after: avoid; }
+  /* Paper can't be expanded, so print the earlier belts either way */
+  .earlier-belts summary { display: none; }
+  .earlier-belts::details-content { display: block; content-visibility: visible; }
   .links a::after { content: ' (' attr(href) ')'; }
 }

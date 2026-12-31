@@ -92,6 +92,31 @@ for (const width of [320, 1440]) {
   }
 }
 
+for (const width of [320, 1440]) {
+  for (const colorScheme of ['light', 'dark']) {
+    test(`earlier belts expand and collapse: ${width}px ${colorScheme}`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+      await page.goto('./');
+      const toggle = page.getByText('Earlier belts');
+      const earlier = page.locator('.earlier-belts').getByRole('listitem');
+      await expect(page.getByText('Black belt', { exact: true })).toBeVisible();
+      await expect(earlier).toHaveCount(0);
+
+      await toggle.click();
+      await expect(earlier).toContainText(['White belt', 'Blue belt', 'Purple belt', 'Brown belt']);
+      expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+
+      await page.keyboard.press('Enter');
+      await expect(earlier).toHaveCount(0);
+
+      await page.emulateMedia({ media: 'print' });
+      await expect(page.getByText('Brown belt')).toBeVisible();
+    });
+  }
+}
+
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
   test('the resume is readable and the inert controls are hidden', async ({ page }) => {
