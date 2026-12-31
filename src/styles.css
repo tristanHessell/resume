@@ -104,6 +104,69 @@ h1 {
 .links { display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin-top: 0.5rem; }
 .links a { display: inline-block; padding-block: 0.5rem; }
 
+.button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--control);
+  border-radius: 0.4rem;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.button:hover { border-color: var(--accent); color: var(--accent); }
+.card-open { margin-top: 0.75rem; }
+
+/* Business card: printed colours, so it looks the same in both themes */
+.card-dialog {
+  width: min(36rem, 100vw - 1.5rem);
+  max-width: none;
+  max-height: calc(100dvh - 1.5rem);
+  margin: auto;
+  padding: clamp(0.75rem, 4vw, 1.75rem);
+  border: 1px solid var(--rule);
+  border-radius: 0.75rem;
+  background: var(--bg);
+  color: var(--text);
+}
+.card-dialog::backdrop { background: rgb(0 0 0 / 0.65); }
+.card { display: grid; perspective: 180rem; }
+.card::before { content: ''; grid-area: 1 / 1; padding-top: 57%; }
+/* Both sides share one grid cell, so the card grows to fit whichever is taller. */
+.face {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  min-width: 0;
+  padding: clamp(1rem, 5vw, 2rem);
+  border: 1px solid transparent;
+  border-radius: 0.4rem;
+  line-height: 1.35;
+  backface-visibility: hidden;
+}
+.face :focus-visible { outline-color: currentColor; }
+.front { background: #0b5d4a; color: #fff; }
+.back { border-color: #b9b5a8; background: #f7f5ef; color: #17191a; transform: rotateY(180deg); }
+[data-side='back'] .front { transform: rotateY(-180deg); }
+[data-side='back'] .back { transform: none; }
+.card-name { font-size: clamp(2rem, 9vw, 3.5rem); font-weight: 750; letter-spacing: -0.035em; line-height: 0.98; }
+.card-title { font-weight: 650; }
+.card-facts { font-size: clamp(1.1rem, 4.8vw, 1.6rem); font-weight: 650; line-height: 1.25; }
+.card-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.card-links a { display: inline-block; padding-block: 0.25rem; color: inherit; }
+/* A black belt, with the white-edged red bar worn by instructors */
+.belt {
+  height: clamp(1.75rem, 9vw, 3.25rem);
+  margin-inline: calc(-1 * clamp(1rem, 5vw, 2rem));
+  background:
+    linear-gradient(90deg, #fff 6%, #b3141d 6% 94%, #fff 94%) right 12% center / 24% 100% no-repeat,
+    repeating-linear-gradient(#17191a 0 4px, #303335 4px 5px);
+}
+.card-controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; margin-top: 1.25rem; }
+
 section { margin-top: clamp(2.5rem, 7vw, 4.5rem); }
 h2 { padding-bottom: 0.6rem; border-bottom: 3px solid var(--accent); font-size: 1.75rem; }
 h3 { font-size: 1.5rem; }
@@ -127,17 +190,20 @@ h4 { font-size: 1.2rem; font-weight: 600; }
 
 @media (prefers-reduced-motion: no-preference) {
   a, .theme span { transition: color 0.15s, background-color 0.15s; }
+  .face { transition: transform 0.6s ease-in-out; }
 }
 
 /* Windows high contrast drops backgrounds, so mark the selection by border */
 @media (forced-colors: active) {
   .theme input:checked + span { border: 3px solid Highlight; }
+  .face { border-color: CanvasText; }
+  .belt { forced-color-adjust: none; }
 }
 
 @media print {
   :root, :root[data-theme] { color-scheme: light; --bg: #fff; font-size: 9.5pt; }
   body { max-width: none; padding: 0; }
-  .theme, .skip { display: none; }
+  .theme, .skip, .card-open, .card-dialog { display: none; }
   h1 { margin-top: 0; font-size: 28pt; }
   section { margin-top: 1.25rem; }
   .job { padding-block: 0.75rem; }

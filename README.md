@@ -7,6 +7,7 @@ published to https://tristanhessell.github.io/resume/.
 
 Edit `src/resume.json`. Dates are `YYYY-MM`, and `"end": null` means the role is current.
 `highlights` (per role) and `skills` only appear on the page when they have entries.
+The business card's front uses the current role; `card.back` lists what goes on its back.
 
 ## Development
 
