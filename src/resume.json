@@ -7,6 +7,9 @@
     { "label": "LinkedIn", "url": "https://www.linkedin.com/in/tristan-hessell/" },
     { "label": "GitHub", "url": "https://github.com/tristanhessell" }
   ],
+  "card": {
+    "back": ["Brazilian jiu-jitsu black belt", "Brazilian jiu-jitsu coach"]
+  },
   "experience": [
     {
       "company": "Alteryx",

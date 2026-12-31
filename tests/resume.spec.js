@@ -48,13 +48,58 @@ test('keyboard: skip link comes first, arrows change the theme', async ({ page }
   await expect(page.getByRole('radio', { name: 'Light' })).toBeChecked();
 });
 
+for (const width of [320, 1440]) {
+  for (const colorScheme of ['light', 'dark']) {
+    test(`business card flips and closes: ${width}px ${colorScheme}`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+      await page.goto('./');
+      const open = page.getByRole('button', { name: 'View as business card' });
+      const card = page.getByRole('dialog', { name: 'Business card' });
+      const front = card.getByText('Tristan Hessell');
+      const back = card.getByRole('listitem').filter({ hasText: 'black belt' });
+      const check = async () => {
+        expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+        expect(await card.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0);
+      };
+
+      await open.click();
+      await expect(front).toBeInViewport();
+      await expect(card.getByText('Software Engineering Manager')).toBeVisible();
+      await expect(card.locator('.back')).toHaveJSProperty('inert', true);
+      const heights = await card.locator('.face').evaluateAll((els) => els.map((el) => el.offsetHeight));
+      expect(heights[0]).toBe(heights[1]);
+      await check();
+
+      await page.keyboard.press('Enter');
+      await expect(back).toBeInViewport();
+      await expect(card.locator('.front')).toHaveJSProperty('inert', true);
+      await expect(card.locator('.back')).toHaveJSProperty('inert', false);
+      await expect(card.getByRole('link', { name: 'LinkedIn' })).toBeVisible();
+      await card.getByRole('link', { name: 'LinkedIn' }).click({ trial: true });
+      await expect(card.getByRole('button', { name: 'Flip', pressed: true })).toBeFocused();
+      await check();
+
+      await page.keyboard.press('Escape');
+      await expect(card).toBeHidden();
+      await expect(open).toBeFocused();
+
+      await open.click();
+      await expect(card.getByRole('button', { name: 'Flip', pressed: false })).toBeVisible();
+      await card.getByRole('button', { name: 'Close' }).click();
+      await expect(card).toBeHidden();
+    });
+  }
+}
+
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
-  test('the resume is readable and the inert theme picker is hidden', async ({ page }) => {
+  test('the resume is readable and the inert controls are hidden', async ({ page }) => {
     await page.goto('./');
     await expect(page.getByRole('heading', { name: 'Experience' })).toBeVisible();
     await expect(page.getByRole('article').first()).toBeVisible();
     await expect(page.getByText('Theme')).toBeHidden();
+    await expect(page.getByText('View as business card')).toBeHidden();
   });
 });
 

@@ -40,6 +40,31 @@ const job = (j) => `
         </ol>
       </article>`;
 
+const currentJob = resume.experience.find((j) => j.roles.some((r) => !r.end));
+const currentRole = currentJob?.roles.find((r) => !r.end);
+
+const card = `
+  <dialog class="card-dialog" id="card" aria-label="Business card" closedby="any">
+    <div class="card">
+      <div class="face front">
+        <p class="card-name">${esc(resume.name)}</p>
+        <div>
+          <p class="card-title">${esc(currentRole?.title ?? resume.headline)}</p>
+          <p>${currentJob ? `${esc(currentJob.company)}, ` : ''}${esc(resume.location)}</p>
+        </div>
+      </div>
+      <div class="face back" inert>
+        <ul class="card-facts" role="list">${list(resume.card.back, (f) => `<li>${esc(f)}</li>`)}</ul>
+        <div class="card-belt" aria-hidden="true"></div>
+        <ul class="card-links" role="list">${list(resume.links, (l) => `<li><a href="${esc(l.url)}">${esc(l.label)}</a></li>`)}</ul>
+      </div>
+    </div>
+    <div class="card-controls">
+      <button type="button" class="button" data-flip aria-pressed="false">Flip</button>
+      <button type="button" class="button" data-close>Close</button>
+    </div>
+  </dialog>`;
+
 const belt = (b) => `
           <li>
             <span class="belt" data-belt="${esc(b.belt.toLowerCase())}" aria-hidden="true"></span>
@@ -90,6 +115,7 @@ const html = `<!doctype html>
     <ul class="links" role="list">
       ${list(resume.links, (l) => `<li><a href="${esc(l.url)}">${esc(l.label)}</a></li>`)}
     </ul>
+    <button type="button" class="button card-open" aria-haspopup="dialog" hidden>View as business card</button>
   </header>
   <main id="main" tabindex="-1">
     <section aria-labelledby="experience">
@@ -110,7 +136,7 @@ const html = `<!doctype html>
         <p>${esc(e.qualification)}</p>
       </article>`)}
     </section>
-  </main>
+  </main>${card}
 </body>
 </html>
 `;
