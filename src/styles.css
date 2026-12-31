@@ -225,6 +225,13 @@ h4 { font-size: 1.2rem; font-weight: 600; }
 .earlier-belts .belts { margin-top: 0.5rem; }
 .earlier-jobs { margin-top: 0; padding-top: 1rem; border-top: 1px solid var(--rule); }
 
+/* On small screens the company name sits beside its logo, with the description underneath */
+@media screen and (width < 44rem) {
+  .company:has(> .logo:not(.wide)) { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 0.75rem; }
+  .company > .logo:not(.wide) { margin-bottom: 0; }
+  .company > p { grid-column: 1 / -1; }
+}
+
 @media (min-width: 44rem) {
   .company, .entry { display: grid; grid-template-columns: 13rem 1fr; column-gap: 2rem; }
   .company > *, .entry > * { grid-column: 2; }
