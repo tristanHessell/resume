@@ -187,20 +187,8 @@ for (const width of [320, 1440]) {
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
 
-      // Paper gets only the entries marked for the PDF, with the list open or closed
-      const ir = page.getByRole('heading', { name: 'IR', exact: true });
-      const checkPaper = async () => {
-        await page.emulateMedia({ media: 'print' });
-        await expect(intern).toBeHidden();
-        await expect(ir).toBeVisible();
-        await expect(page.getByRole('heading', { name: 'Table tennis' })).toBeHidden();
-      };
-      await checkPaper();
-      await page.emulateMedia({ media: 'screen' });
-      await expect(page.getByRole('heading', { name: 'Table tennis' })).toBeVisible();
-      await page.getByText('Earlier roles, 2013 to 2016').click();
-      await expect(ir).toBeHidden();
-      await checkPaper();
+      await page.emulateMedia({ media: 'print' });
+      await expect(intern).toBeHidden();
     });
   }
 }
@@ -259,6 +247,25 @@ test('profile links are icons on screen and show their address on paper', async 
   await page.emulateMedia({ media: 'print' });
   await expect(page.getByText('linkedin.com/in/tristan-hessell')).toBeVisible();
   await expect(page.getByText('github.com/tristanhessell')).toBeVisible();
+});
+
+test('a promotion shows as one entry with the total time', async ({ page }) => {
+  await page.goto('./');
+  const smokeball = page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'Smokeball' }) });
+  await expect(smokeball.getByRole('heading', { level: 4 }))
+    .toHaveAccessibleName('Software Engineer promoted to Senior Software Engineer');
+  await expect(smokeball.locator('.when')).toContainText(/Jul 2016\D*Jul 2020\s*4 years 1 month/);
+});
+
+test('paper gets a selection', async ({ page }) => {
+  await page.goto('./');
+  const tableTennis = page.getByRole('heading', { name: 'Table tennis' });
+  await expect(page.getByRole('heading', { name: 'Experience', exact: true })).toBeVisible();
+  await expect(tableTennis).toBeVisible();
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.getByRole('heading', { name: 'Selected Experience', exact: true })).toBeVisible();
+  await expect(tableTennis).toBeHidden();
+  await expect(page.getByRole('heading', { name: 'IR', exact: true })).toBeHidden();
 });
 
 test('durations', () => {

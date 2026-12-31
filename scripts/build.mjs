@@ -40,39 +40,46 @@ const more = (items, about) =>
             ${highlights(items)}
           </details>` : '';
 
-const role = (r) => `
-        <li class="entry">
-          <h4>${esc(r.title)}</h4>
-          <p class="when">${dates(r)}
-            <span class="length"${r.end ? '' : ` data-since="${esc(r.start)}"`}>${duration(r.start, r.end)}</span>
-          </p>
-          ${highlights(r.highlights)}
-          ${more(r.more, r.title)}
-        </li>`;
-
 // Print hides "web-only" entries, so the PDF can stay at one page.
 const jobClass = (inPdf) => (inPdf ? 'job' : 'job web-only');
 
-const job = (j, inPdf = j.pdf ?? true) => `
-      <article class="${jobClass(inPdf)}">
+// Roles are listed newest first, but a promotion reads oldest to newest.
+// Each role is its own span, so a narrow screen breaks the line at the arrow.
+const promotions = (roles) => roles.map((r) => r.title).reverse()
+  .map((title, i) => `<span class="role">${i ? '<span class="visually-hidden">promoted to </span><span aria-hidden="true">→</span> ' : ''}${esc(title)}</span>`)
+  .join(' ');
+
+// One entry per company, covering the whole time there.
+const job = (j) => {
+  const start = j.roles.at(-1).start;
+  const { end } = j.roles[0];
+  return `
+      <article class="${jobClass(j.pdf ?? true)}">
         <div class="company">
           ${logo(j.logo)}
           <h3>${esc(j.company)}</h3>
           ${j.about ? `<p>${esc(j.about)}</p>` : ''}
         </div>
-        <ol class="roles" role="list">${list(j.roles, role)}
-        </ol>
+        <div class="entry">
+          <h4>${promotions(j.roles)}</h4>
+          <p class="when">${dates({ start, end })}
+            <span class="length"${end ? '' : ` data-since="${esc(start)}"`}>${duration(start, end)}</span>
+          </p>
+          ${highlights(j.roles.flatMap((r) => r.highlights ?? []))}
+          ${more(j.roles.flatMap((r) => r.more ?? []), j.company)}
+        </div>
       </article>`;
+};
 
-// Web only, apart from jobs marked "pdf": true. The years show there is no gap without opening it.
+// Web only, like all "more" detail. The years show there is no gap without opening it.
 const earlierJobs = (jobs) => {
   if (!jobs?.length) return '';
   const roles = jobs.flatMap((j) => j.roles);
   const from = roles.map((r) => r.start).sort()[0].slice(0, 4);
   const to = roles.map((r) => r.end).sort().at(-1).slice(0, 4);
   return `
-      <details class="more earlier-jobs${jobs.some((j) => j.pdf) ? '' : ' web-only'}">
-        <summary>Earlier roles, ${from} to ${to}</summary>${list(jobs, (j) => job(j, j.pdf ?? false))}
+      <details class="more earlier-jobs">
+        <summary>Earlier roles, ${from} to ${to}</summary>${list(jobs, job)}
       </details>`;
 };
 
@@ -192,7 +199,7 @@ const html = `<!doctype html>
   </header>
   <main id="main" tabindex="-1">
     <section aria-labelledby="experience">
-      <h2 id="experience">Experience</h2>${list(resume.experience, (j) => job(j))}${earlierJobs(resume.earlierExperience)}
+      <h2 id="experience"><span class="print-only">Selected </span>Experience</h2>${list(resume.experience, job)}${earlierJobs(resume.earlierExperience)}
     </section>
     ${resume.sport?.length ? `<section aria-labelledby="sport">
       <h2 id="sport">The Important Stuff</h2>${list(resume.sport, sport)}

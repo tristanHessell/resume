@@ -7,11 +7,13 @@ published to https://tristanhessell.github.io/resume/.
 
 Edit `src/resume.json`. Dates are `YYYY-MM`, and `"end": null` means the role is current.
 `highlights` (per role) and `skills` only appear on the page when they have entries.
+A company's `roles` go newest first. They show as one entry covering the whole time there, with an
+arrow for each promotion, so give a job that wasn't a promotion its own company entry.
 `more` (per role or sport) is a list like `highlights`, but for the web page only: it sits behind
 "More detail" and stays out of the PDF. The PDF must be one A4 page, so the build fails if it
 runs over; move entries from `highlights` to `more` to fix it.
 `earlierExperience` takes the same entries as `experience`, but they sit behind "Earlier roles" on
-the web page and stay out of the PDF unless marked `"pdf": true`. Every role in it needs an `end`.
+the web page and stay out of the PDF. Every role in it needs an `end`.
 `"pdf": false` keeps any other job or sport out of the PDF.
 Each of the `links` has an `icon`, which names a file in `src/icons/`. Use `fill="currentColor"` so it
 suits both themes. The PDF prints the address beside it.
