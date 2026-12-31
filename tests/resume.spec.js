@@ -295,3 +295,22 @@ test('durations', () => {
   expect(duration('2026-01', null, new Date(2026, 0, 15))).toBe('1 month');
   expect(duration('2026-01', null, new Date(2026, 1, 15))).toBe('2 months');
 });
+
+test('styles and scripts change address with their content', async ({ page }) => {
+  const requested = [];
+  page.on('request', (request) => requested.push(request.url()));
+  await page.goto('./', { waitUntil: 'networkidle' });
+  for (const file of ['styles.css', 'main.js', 'duration.js']) {
+    const urls = requested.filter((url) => url.includes(`/${file}`));
+    expect(urls).toHaveLength(1);
+    expect(urls[0]).toMatch(/\?v=[0-9a-f]{10}$/);
+  }
+});
+
+test('contact icons stay small without the stylesheet', async ({ page }) => {
+  await page.route('**/styles.css*', (route) => route.abort());
+  await page.goto('./');
+  for (const icon of await page.locator('.links svg').all()) {
+    expect((await icon.boundingBox()).width).toBe(28);
+  }
+});
