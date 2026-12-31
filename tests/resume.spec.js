@@ -236,7 +236,14 @@ test('the PDF downloads', async ({ page }) => {
 });
 
 test('durations', () => {
-  expect(duration('2020-07', '2021-10')).toBe('1 year 3 months');
-  expect(duration('2019-01', '2021-01')).toBe('2 years');
-  expect(duration('2026-01', null, new Date(2026, 1, 15))).toBe('1 month');
+  // As shown on LinkedIn
+  expect(duration('2019-01', '2020-07')).toBe('1 year 7 months');
+  expect(duration('2016-07', '2019-01')).toBe('2 years 7 months');
+  expect(duration('2015-02', '2016-07')).toBe('1 year 6 months');
+  expect(duration('2014-02', '2014-11')).toBe('10 months');
+  expect(duration('2013-12', '2014-02')).toBe('3 months');
+
+  expect(duration('2019-01', '2020-12')).toBe('2 years');
+  expect(duration('2026-01', null, new Date(2026, 0, 15))).toBe('1 month');
+  expect(duration('2026-01', null, new Date(2026, 1, 15))).toBe('2 months');
 });
