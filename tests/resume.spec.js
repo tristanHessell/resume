@@ -255,6 +255,19 @@ test('every logo loads', async ({ page }) => {
   expect(widths.every((width) => width > 0)).toBe(true);
 });
 
+test('on a phone, each company name sits beside its logo', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('./');
+  const companies = page.locator('.company:visible:has(> .logo:not(.wide))');
+  expect(await companies.count()).toBeGreaterThan(0);
+  for (const company of await companies.all()) {
+    const logo = await company.locator('.logo').boundingBox();
+    const name = await company.getByRole('heading').boundingBox();
+    expect(name.x).toBeGreaterThanOrEqual(logo.x + logo.width);
+    expect(name.y + name.height / 2).toBeCloseTo(logo.y + logo.height / 2, 0);
+  }
+});
+
 test('link previews point at a real image of the stated size', async ({ page, request }) => {
   await page.goto('./');
   const og = (name) => page.locator(`meta[property="og:${name}"]`).getAttribute('content');
