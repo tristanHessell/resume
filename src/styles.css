@@ -123,6 +123,7 @@ h1 {
   width: min(36rem, 100vw - 1.5rem);
   max-width: none;
   max-height: calc(100dvh - 1.5rem);
+  overscroll-behavior-x: contain; /* Swiping the card shouldn't go back a page */
   margin: auto;
   padding: clamp(0.75rem, 4vw, 1.75rem);
   border: 1px solid var(--rule);
@@ -148,10 +149,8 @@ h1 {
   backface-visibility: hidden;
 }
 .face :focus-visible { outline-color: currentColor; }
-.front { background: #0b5d4a; color: #fff; }
-.back { border-color: #b9b5a8; background: #f7f5ef; color: #17191a; transform: rotateY(180deg); }
-[data-side='back'] .front { transform: rotateY(-180deg); }
-[data-side='back'] .back { transform: none; }
+.front { background: #0b5d4a; color: #fff; transform: rotateY(var(--turn, 0deg)); }
+.back { border-color: #b9b5a8; background: #f7f5ef; color: #17191a; transform: rotateY(calc(var(--turn, 0deg) + 180deg)); }
 .card-name { font-size: clamp(2rem, 9vw, 3.5rem); font-weight: 750; letter-spacing: -0.035em; line-height: 0.98; }
 .card-title { font-weight: 650; }
 .card-facts { font-size: clamp(1.1rem, 4.8vw, 1.6rem); font-weight: 650; line-height: 1.25; }

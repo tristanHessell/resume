@@ -92,6 +92,56 @@ for (const width of [320, 1440]) {
   }
 }
 
+test.describe('on a touchscreen', () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 800 } });
+  test('swiping sideways flips the business card', async ({ page }) => {
+    await page.goto('./');
+    await page.getByRole('button', { name: 'View as business card' }).tap();
+    const card = page.getByRole('dialog', { name: 'Business card' });
+    const flipped = (pressed) => expect(card.getByRole('button', { name: 'Flip', pressed })).toBeVisible();
+    const turn = () => card.evaluate((el) => el.style.getPropertyValue('--turn'));
+    const cdp = await page.context().newCDPSession(page);
+    const touch = (type, ...touchPoints) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints });
+    const swipe = async (dx, dy) => {
+      const box = await card.locator('.card').boundingBox();
+      const x = box.x + box.width / 2;
+      const y = box.y + box.height / 2;
+      await touch('touchStart', { x, y });
+      for (let i = 1; i <= 5; i++) await touch('touchMove', { x: x + (dx * i) / 5, y: y + (dy * i) / 5 });
+      await touch('touchEnd');
+    };
+
+    await flipped(false);
+    await swipe(-120, 10);
+    await flipped(true);
+    await expect(card.locator('.front')).toHaveJSProperty('inert', true);
+    await expect(card.locator('.back')).toHaveJSProperty('inert', false);
+    expect(await turn()).toBe('-180deg');
+
+    // Carries on round in the direction of the swipe
+    await swipe(-120, 0);
+    await flipped(false);
+    expect(await turn()).toBe('-360deg');
+    await swipe(120, 0);
+    await flipped(true);
+    expect(await turn()).toBe('-180deg');
+
+    // Too short, or a scroll
+    await swipe(20, 0);
+    await swipe(60, 80);
+    expect(await turn()).toBe('-180deg');
+
+    // The button still works, and reopening starts at the front
+    await card.getByRole('button', { name: 'Flip' }).tap();
+    await flipped(false);
+    await swipe(120, 0);
+    await flipped(true);
+    await card.getByRole('button', { name: 'Close' }).tap();
+    await page.getByRole('button', { name: 'View as business card' }).tap();
+    await flipped(false);
+  });
+});
+
 for (const width of [320, 1440]) {
   for (const colorScheme of ['light', 'dark']) {
     test(`earlier belts expand and collapse: ${width}px ${colorScheme}`, async ({ page }) => {
