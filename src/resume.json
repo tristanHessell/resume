@@ -31,6 +31,21 @@
       ]
     }
   ],
+  "sport": [
+    {
+      "name": "Brazilian Jiu-Jitsu",
+      "about": "Coach since 2020.",
+      "belts": [
+        { "belt": "Black", "date": null }
+      ],
+      "highlights": []
+    },
+    {
+      "name": "Table tennis",
+      "about": "Winner of workplace table tennis competitions.",
+      "highlights": []
+    }
+  ],
   "education": [
     {
       "institution": "Curtin University",
