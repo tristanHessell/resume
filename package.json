@@ -1,0 +1,23 @@
+{
+  "name": "resume",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && http-server dist -p 4173 -c-1",
+    "test": "playwright test",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@fontsource-variable/atkinson-hyperlegible-next": "6.0.1",
+    "@playwright/test": "1.63.0",
+    "http-server": "14.1.1",
+    "husky": "^9.1.7"
+  }
+}

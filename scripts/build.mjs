@@ -1,0 +1,106 @@
+// Renders src/resume.json to a static page in dist/, so the full resume is
+// readable without JavaScript.
+import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { duration } from '../src/duration.js';
+
+const root = new URL('../', import.meta.url);
+const dist = new URL('dist/', root);
+const resume = JSON.parse(await readFile(new URL('src/resume.json', root), 'utf8'));
+
+const esc = (value) =>
+  String(value).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const list = (items, render) => (items ?? []).map(render).join('\n');
+
+const formatDate = (value) => {
+  if (!value.includes('-')) return value;
+  return new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' })
+    .format(new Date(`${value}-01T00:00:00Z`));
+};
+const time = (value) =>
+  value ? `<time datetime="${esc(value)}">${esc(formatDate(value))}</time>` : 'Present';
+const dates = ({ start, end }) =>
+  `${time(start)} <span aria-hidden="true">–</span><span class="visually-hidden">to</span> ${time(end)}`;
+
+const role = (r) => `
+        <li class="entry">
+          <h4>${esc(r.title)}</h4>
+          <p class="when">${dates(r)}
+            <span class="length"${r.end ? '' : ` data-since="${esc(r.start)}"`}>${duration(r.start, r.end)}</span>
+          </p>
+          ${r.highlights?.length ? `<ul class="highlights">${list(r.highlights, (h) => `<li>${esc(h)}</li>`)}</ul>` : ''}
+        </li>`;
+
+const job = (j) => `
+      <article class="job">
+        <div class="company">
+          <h3>${esc(j.company)}</h3>
+          ${j.about ? `<p>${esc(j.about)}</p>` : ''}
+        </div>
+        <ol class="roles" role="list">${list(j.roles, role)}
+        </ol>
+      </article>`;
+
+const html = `<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${esc(resume.name)} – ${esc(resume.headline)}</title>
+  <meta name="description" content="${esc(resume.summary)}">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    // Runs before first paint so a saved theme never flashes the wrong colours.
+    try {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+    } catch {}
+  </script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header>
+    <fieldset class="theme" hidden>
+      <legend>Theme</legend>
+      ${list(['System', 'Light', 'Dark'], (t) => `<label><input type="radio" name="theme" value="${t.toLowerCase()}"><span>${t}</span></label>`)}
+    </fieldset>
+    <h1>${esc(resume.name)}</h1>
+    <p class="headline">${esc(resume.headline)}, ${esc(resume.location)}</p>
+    <p class="summary">${esc(resume.summary)}</p>
+    <ul class="links" role="list">
+      ${list(resume.links, (l) => `<li><a href="${esc(l.url)}">${esc(l.label)}</a></li>`)}
+    </ul>
+  </header>
+  <main id="main" tabindex="-1">
+    <section aria-labelledby="experience">
+      <h2 id="experience">Experience</h2>${list(resume.experience, job)}
+    </section>
+    ${resume.skills?.length ? `<section aria-labelledby="skills">
+      <h2 id="skills">Skills</h2>
+      <ul class="skills" role="list">${list(resume.skills, (s) => `<li>${esc(s)}</li>`)}</ul>
+    </section>` : ''}
+    <section aria-labelledby="education">
+      <h2 id="education">Education</h2>
+      ${list(resume.education, (e) => `<article class="entry">
+        <h3>${esc(e.institution)}</h3>
+        <p class="when">${dates(e)}</p>
+        <p>${esc(e.qualification)}</p>
+      </article>`)}
+    </section>
+  </main>
+</body>
+</html>
+`;
+
+await rm(dist, { recursive: true, force: true });
+await mkdir(dist, { recursive: true });
+await writeFile(new URL('index.html', dist), html);
+for (const file of ['styles.css', 'main.js', 'duration.js', 'favicon.svg']) {
+  await cp(new URL(`src/${file}`, root), new URL(file, dist));
+}
+const font = new URL('node_modules/@fontsource-variable/atkinson-hyperlegible-next/', root);
+await cp(new URL('files/atkinson-hyperlegible-next-latin-wght-normal.woff2', font), new URL('font.woff2', dist));
+await cp(new URL('LICENSE', font), new URL('font-LICENSE.txt', dist));
+console.log('Built dist/');

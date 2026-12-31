@@ -1,0 +1,43 @@
+{
+  "name": "Tristan Hessell",
+  "headline": "Software Engineering Manager",
+  "location": "Sydney, Australia",
+  "summary": "Software engineering manager with a hands-on background building legal and analytics software.",
+  "links": [
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/tristan-hessell/" },
+    { "label": "GitHub", "url": "https://github.com/tristanhessell" }
+  ],
+  "experience": [
+    {
+      "company": "Alteryx",
+      "about": "Analytics software. Joined through its acquisition of Hyper Anna.",
+      "roles": [
+        { "title": "Software Engineering Manager", "start": "2021-10", "end": null, "highlights": [] }
+      ]
+    },
+    {
+      "company": "Hyper Anna",
+      "about": "Sydney analytics startup, acquired by Alteryx in October 2021.",
+      "roles": [
+        { "title": "Senior Software Engineer", "start": "2020-07", "end": "2021-10", "highlights": [] }
+      ]
+    },
+    {
+      "company": "Smokeball",
+      "about": "Legal and conveyancing software.",
+      "roles": [
+        { "title": "Senior Software Engineer", "start": "2019-01", "end": "2020-07", "highlights": [] },
+        { "title": "Software Engineer", "start": "2016-07", "end": "2019-01", "highlights": [] }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Curtin University",
+      "qualification": "Bachelor of Engineering, Software Engineering",
+      "start": "2011",
+      "end": "2014"
+    }
+  ],
+  "skills": []
+}
