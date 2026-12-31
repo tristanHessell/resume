@@ -50,8 +50,11 @@ const role = (r) => `
           ${more(r.more, r.title)}
         </li>`;
 
-const job = (j) => `
-      <article class="job">
+// Print hides "web-only" entries, so the PDF can stay at one page.
+const jobClass = (inPdf) => (inPdf ? 'job' : 'job web-only');
+
+const job = (j, inPdf = j.pdf ?? true) => `
+      <article class="${jobClass(inPdf)}">
         <div class="company">
           ${logo(j.logo)}
           <h3>${esc(j.company)}</h3>
@@ -61,15 +64,15 @@ const job = (j) => `
         </ol>
       </article>`;
 
-// Web only, like all "more" detail. The years show there is no gap without opening it.
+// Web only, apart from jobs marked "pdf": true. The years show there is no gap without opening it.
 const earlierJobs = (jobs) => {
   if (!jobs?.length) return '';
   const roles = jobs.flatMap((j) => j.roles);
   const from = roles.map((r) => r.start).sort()[0].slice(0, 4);
   const to = roles.map((r) => r.end).sort().at(-1).slice(0, 4);
   return `
-      <details class="more earlier-jobs">
-        <summary>Earlier roles, ${from} to ${to}</summary>${list(jobs, job)}
+      <details class="more earlier-jobs${jobs.some((j) => j.pdf) ? '' : ' web-only'}">
+        <summary>Earlier roles, ${from} to ${to}</summary>${list(jobs, (j) => job(j, j.pdf ?? false))}
       </details>`;
 };
 
@@ -127,7 +130,7 @@ const belts = (items) => `${beltList(items.slice(-1))}
           </details>` : ''}`;
 
 const sport = (s) => `
-      <article class="job">
+      <article class="${jobClass(s.pdf ?? true)}">
         <div class="company">
           ${s.gym ? gymLogo(s.gym) : ''}
           <h3>${esc(s.name)}</h3>
@@ -189,7 +192,7 @@ const html = `<!doctype html>
   </header>
   <main id="main" tabindex="-1">
     <section aria-labelledby="experience">
-      <h2 id="experience">Experience</h2>${list(resume.experience, job)}${earlierJobs(resume.earlierExperience)}
+      <h2 id="experience">Experience</h2>${list(resume.experience, (j) => job(j))}${earlierJobs(resume.earlierExperience)}
     </section>
     ${resume.sport?.length ? `<section aria-labelledby="sport">
       <h2 id="sport">The Important Stuff</h2>${list(resume.sport, sport)}

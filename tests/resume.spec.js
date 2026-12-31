@@ -187,8 +187,20 @@ for (const width of [320, 1440]) {
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
 
-      await page.emulateMedia({ media: 'print' });
-      await expect(intern).toBeHidden();
+      // Paper gets only the entries marked for the PDF, with the list open or closed
+      const ir = page.getByRole('heading', { name: 'IR', exact: true });
+      const checkPaper = async () => {
+        await page.emulateMedia({ media: 'print' });
+        await expect(intern).toBeHidden();
+        await expect(ir).toBeVisible();
+        await expect(page.getByRole('heading', { name: 'Table tennis' })).toBeHidden();
+      };
+      await checkPaper();
+      await page.emulateMedia({ media: 'screen' });
+      await expect(page.getByRole('heading', { name: 'Table tennis' })).toBeVisible();
+      await page.getByText('Earlier roles, 2013 to 2016').click();
+      await expect(ir).toBeHidden();
+      await checkPaper();
     });
   }
 }

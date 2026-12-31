@@ -54,6 +54,7 @@
   "earlierExperience": [
     {
       "company": "IR",
+      "pdf": true,
       "logo": "ir.svg",
       "roles": [
         { "title": "Software Engineer", "start": "2015-02", "end": "2016-07", "highlights": [] }
@@ -94,6 +95,7 @@
     },
     {
       "name": "Table tennis",
+      "pdf": false,
       "about": "Winner of workplace table tennis competitions.",
       "highlights": []
     }

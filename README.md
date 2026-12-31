@@ -11,7 +11,8 @@ Edit `src/resume.json`. Dates are `YYYY-MM`, and `"end": null` means the role is
 "More detail" and stays out of the PDF. The PDF must be one A4 page, so the build fails if it
 runs over; move entries from `highlights` to `more` to fix it.
 `earlierExperience` takes the same entries as `experience`, but they sit behind "Earlier roles" on
-the web page and stay out of the PDF. Every role in it needs an `end`.
+the web page and stay out of the PDF unless marked `"pdf": true`. Every role in it needs an `end`.
+`"pdf": false` keeps any other job or sport out of the PDF.
 Each of the `links` has an `icon`, which names a file in `src/icons/`. Use `fill="currentColor"` so it
 suits both themes. The PDF prints the address beside it.
 `logo` (per company or school) names a file in `src/logos/`; leave it out to show none.
