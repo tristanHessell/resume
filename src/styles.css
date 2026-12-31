@@ -157,14 +157,6 @@ h1 {
 .card-facts { font-size: clamp(1.1rem, 4.8vw, 1.6rem); font-weight: 650; line-height: 1.25; }
 .card-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
 .card-links a { display: inline-block; padding-block: 0.25rem; color: inherit; }
-/* A black belt, with the white-edged red bar worn by instructors */
-.card-belt {
-  height: clamp(1.75rem, 9vw, 3.25rem);
-  margin-inline: calc(-1 * clamp(1rem, 5vw, 2rem));
-  background:
-    linear-gradient(90deg, #fff 6%, #b3141d 6% 94%, #fff 94%) right 12% center / 24% 100% no-repeat,
-    repeating-linear-gradient(#17191a 0 4px, #303335 4px 5px);
-}
 .card-controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; margin-top: 1.25rem; }
 
 section { margin-top: clamp(2.5rem, 7vw, 4.5rem); }
@@ -189,20 +181,33 @@ h4 { font-size: 1.2rem; font-weight: 600; }
 .belts { display: flex; flex-wrap: wrap; gap: 1.25rem 1.5rem; margin-top: 1.25rem; }
 .belts li { flex: 0 1 13rem; }
 .belt {
-  --tip: #111;
+  --weave: rgb(255 255 255 / 0.11);
+  --bar: #17191a;
+  --bar-edge: var(--bar);
   display: block;
   height: 1.75rem;
   margin-bottom: 0.4rem;
   border: 1px solid var(--control);
   border-radius: 0.2rem;
-  background: linear-gradient(to right, transparent 68%, var(--tip) 68% 90%, transparent 90%) var(--belt);
+  background:
+    linear-gradient(90deg, var(--bar-edge) 6%, var(--bar) 6% 94%, var(--bar-edge) 94%) right 12% center / 24% 100% no-repeat,
+    repeating-linear-gradient(transparent 0 4px, var(--weave) 4px 5px),
+    var(--belt);
   print-color-adjust: exact;
 }
-.belt[data-belt='white'] { --belt: #fff; }
+.belt[data-belt='white'] { --belt: #fff; --weave: rgb(0 0 0 / 0.11); }
 .belt[data-belt='blue'] { --belt: #1f57b5; }
 .belt[data-belt='purple'] { --belt: #6b3aa0; }
 .belt[data-belt='brown'] { --belt: #6b4226; }
-.belt[data-belt='black'] { --belt: #111; --tip: #c1272d; }
+/* The white-edged red bar is the one worn by instructors */
+.belt[data-belt='black'] { --belt: #17191a; --bar: #b3141d; --bar-edge: #fff; }
+/* On the business card the belt runs edge to edge */
+.card-belt {
+  height: clamp(1.75rem, 9vw, 3.25rem);
+  margin: 0 calc(-1 * clamp(1rem, 5vw, 2rem));
+  border: 0;
+  border-radius: 0;
+}
 .belt-name { display: block; font-size: 1.2rem; font-weight: 600; line-height: 1.3; }
 .gym { display: block; color: var(--muted); }
 .earlier-belts { margin-top: 0.75rem; }
@@ -227,7 +232,7 @@ h4 { font-size: 1.2rem; font-weight: 600; }
 @media (forced-colors: active) {
   .theme input:checked + span { border: 3px solid Highlight; }
   .face { border-color: CanvasText; }
-  .card-belt { forced-color-adjust: none; }
+  .belt { forced-color-adjust: none; }
 }
 
 @media print {
