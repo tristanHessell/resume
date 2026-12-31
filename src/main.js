@@ -1,9 +1,3 @@
-import { duration } from './duration.js';
-
-for (const el of document.querySelectorAll('[data-since]')) {
-  el.textContent = duration(el.dataset.since, null);
-}
-
 const root = document.documentElement;
 const themeToggle = document.querySelector('.theme');
 const darkSwitch = themeToggle.querySelector('input');

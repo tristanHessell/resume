@@ -15,8 +15,7 @@ const versioned = (name, content) =>
   `${name}?v=${createHash('sha256').update(content).digest('hex').slice(0, 10)}`;
 const source = (name) => readFile(new URL(`src/${name}`, root), 'utf8');
 const styles = await source('styles.css');
-const script = (await source('main.js'))
-  .replace('./duration.js', versioned('./duration.js', await source('duration.js')));
+const script = await source('main.js');
 
 const esc = (value) =>
   String(value).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -74,7 +73,7 @@ const job = (j) => {
         <div class="entry">
           <h4>${promotions(j.roles)}</h4>
           <p class="when">${dates({ start, end })}
-            <span class="length"${end ? '' : ` data-since="${esc(start)}"`}>${duration(start, end)}</span>
+            ${end ? `<span class="length">${duration(start, end)}</span>` : ''}
           </p>
           ${highlights(j.roles.flatMap((r) => r.highlights ?? []))}
           ${more(j.roles.flatMap((r) => r.more ?? []), j.company)}
@@ -246,9 +245,7 @@ await mkdir(dist, { recursive: true });
 await writeFile(new URL('index.html', dist), html);
 await writeFile(new URL('styles.css', dist), styles);
 await writeFile(new URL('main.js', dist), script);
-for (const file of ['duration.js', 'favicon.svg']) {
-  await cp(new URL(`src/${file}`, root), new URL(file, dist));
-}
+await cp(new URL('src/favicon.svg', root), new URL('favicon.svg', dist));
 await cp(new URL('src/logos/', root), new URL('logos/', dist), { recursive: true });
 const font = new URL('node_modules/@fontsource-variable/atkinson-hyperlegible-next/', root);
 await cp(new URL('files/atkinson-hyperlegible-next-latin-wght-normal.woff2', font), new URL('font.woff2', dist));

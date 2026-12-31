@@ -313,6 +313,13 @@ test('a promotion shows as one entry with the total time', async ({ page }) => {
   await expect(smokeball.locator('.when')).toContainText(/Jul 2016\D*Jul 2020\s*4 years 1 month/);
 });
 
+test('the current job shows no length', async ({ page }) => {
+  await page.goto('./');
+  const current = page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'ofcourse AI' }) });
+  await expect(current.locator('.when')).toContainText('Present');
+  await expect(current.locator('.length')).toHaveCount(0);
+});
+
 test('a promotion stacks on phones and stays on one line on wide screens and paper', async ({ page }) => {
   await page.goto('./');
   const roles = page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'Alteryx' }) }).locator('.role');
@@ -370,15 +377,14 @@ test('durations', () => {
   expect(duration('2013-12', '2014-02')).toBe('3 months');
 
   expect(duration('2019-01', '2020-12')).toBe('2 years');
-  expect(duration('2026-01', null, new Date(2026, 0, 15))).toBe('1 month');
-  expect(duration('2026-01', null, new Date(2026, 1, 15))).toBe('2 months');
+  expect(duration('2026-01', '2026-01')).toBe('1 month');
 });
 
 test('styles and scripts change address with their content', async ({ page }) => {
   const requested = [];
   page.on('request', (request) => requested.push(request.url()));
   await page.goto('./', { waitUntil: 'networkidle' });
-  for (const file of ['styles.css', 'main.js', 'duration.js']) {
+  for (const file of ['styles.css', 'main.js']) {
     const urls = requested.filter((url) => url.includes(`/${file}`));
     expect(urls).toHaveLength(1);
     expect(urls[0]).toMatch(/\?v=[0-9a-f]{10}$/);
