@@ -172,6 +172,8 @@ h4 { font-size: 1.2rem; font-weight: 600; }
 .logo.wide { width: 8rem; height: auto; padding: 0.5rem; border-radius: 0.2rem; background: #17191a; }
 .company p { margin-top: 0.3rem; color: var(--muted); }
 .entry { margin-top: 1.25rem; }
+/* Beside a wide logo, the role sits close under the title */
+.job:has(.logo.wide) .entry { margin-top: 0.25rem; }
 .when { color: var(--muted); font-variant-numeric: tabular-nums; }
 .length { display: block; font-size: 1rem; }
 .highlights { margin-top: 0.5rem; padding-left: 1.2rem; max-width: 40rem; }
@@ -227,8 +229,12 @@ h4 { font-size: 1.2rem; font-weight: 600; }
   .company, .entry { display: grid; grid-template-columns: 13rem 1fr; column-gap: 2rem; }
   .company > *, .entry > * { grid-column: 2; }
   .company > .logo { grid-area: 1 / 1 / span 2; margin-bottom: 0; }
-  .company > .logo.wide { grid-row-end: span 3; }
   .entry > .when { grid-area: 1 / 1 / span 2; line-height: 1.4; }
+  /* One shared grid, so a tall logo spans the title and role instead of pushing them apart */
+  .job:has(.logo.wide) { display: grid; grid-template-columns: 13rem 1fr; column-gap: 2rem; }
+  .job:has(.logo.wide) :is(.company, .entry) { display: contents; }
+  .job:has(.logo.wide) .entry > h4 { margin-top: 0.25rem; }
+  .job:has(.logo.wide) .entry > .when { grid-area: 3 / 1; margin-top: 0.75rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
