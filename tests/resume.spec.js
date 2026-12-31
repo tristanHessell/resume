@@ -331,18 +331,22 @@ test('a promotion stacks on phones and stays on one line on wide screens and pap
   }
 });
 
-test('the current belt has its name level with it', async ({ page }) => {
+test('every belt is the same size, with its date beside its name', async ({ page }) => {
   await page.goto('./');
   const current = page.locator('.current-belt');
-  await expect(current).toContainText(/Black belt\s*since 2022\s*Training Grounds, Sydney, NSW/);
-  const middle = async (part) => {
-    const { y, height } = await current.locator(part).boundingBox();
-    return y + height / 2;
-  };
-  for (const media of ['screen', 'print']) {
-    await page.emulateMedia({ media });
-    expect(Math.abs(await middle('.belt') - await middle('.belt-name'))).toBeLessThanOrEqual(1);
+  await expect(current).toContainText(/Black belt\s*2022\s*Training Grounds, Sydney, NSW/);
+  await page.getByText('Earlier belts').click();
+  for (const width of [320, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    const sizes = await page.locator('.belts .belt').evaluateAll((all) => all.map((b) => `${b.offsetWidth}x${b.offsetHeight}`));
+    expect(sizes).toHaveLength(5);
+    expect(new Set(sizes).size).toBe(1);
+    const name = await current.locator('.belt-name').boundingBox();
+    const date = await current.locator('.when').boundingBox();
+    expect(date.x).toBeGreaterThan(name.x + name.width);
+    expect(date.y).toBeLessThan(name.y + name.height);
   }
+  await page.emulateMedia({ media: 'print' });
   await expect(current.getByText('Training Grounds')).toBeHidden();
 });
 
