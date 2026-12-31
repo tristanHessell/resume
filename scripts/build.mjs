@@ -55,7 +55,7 @@ const card = `
       </div>
       <div class="face back" inert>
         <ul class="card-facts" role="list">${list(resume.card.back, (f) => `<li>${esc(f)}</li>`)}</ul>
-        <div class="belt" aria-hidden="true"></div>
+        <div class="card-belt" aria-hidden="true"></div>
         <ul class="card-links" role="list">${list(resume.links, (l) => `<li><a href="${esc(l.url)}">${esc(l.label)}</a></li>`)}</ul>
       </div>
     </div>
@@ -64,6 +64,24 @@ const card = `
       <button type="button" class="button" data-close>Close</button>
     </div>
   </dialog>`;
+
+const belt = (b) => `
+          <li>
+            <span class="belt" data-belt="${esc(b.belt.toLowerCase())}" aria-hidden="true"></span>
+            <span class="belt-name">${esc(b.belt)} belt</span>
+            ${b.date ? `<span class="when">${time(b.date)}</span>` : ''}
+          </li>`;
+
+const sport = (s) => `
+      <article class="job">
+        <div class="company">
+          <h3>${esc(s.name)}</h3>
+          ${s.about ? `<p>${esc(s.about)}</p>` : ''}
+          ${s.belts?.length ? `<ol class="belts" role="list">${list(s.belts, belt)}
+          </ol>` : ''}
+          ${s.highlights?.length ? `<ul class="highlights">${list(s.highlights, (h) => `<li>${esc(h)}</li>`)}</ul>` : ''}
+        </div>
+      </article>`;
 
 const html = `<!doctype html>
 <html lang="en-AU">
@@ -103,6 +121,9 @@ const html = `<!doctype html>
     <section aria-labelledby="experience">
       <h2 id="experience">Experience</h2>${list(resume.experience, job)}
     </section>
+    ${resume.sport?.length ? `<section aria-labelledby="sport">
+      <h2 id="sport">The Important Stuff</h2>${list(resume.sport, sport)}
+    </section>` : ''}
     ${resume.skills?.length ? `<section aria-labelledby="skills">
       <h2 id="skills">Skills</h2>
       <ul class="skills" role="list">${list(resume.skills, (s) => `<li>${esc(s)}</li>`)}</ul>

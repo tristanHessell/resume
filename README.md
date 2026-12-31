@@ -9,6 +9,9 @@ Edit `src/resume.json`. Dates are `YYYY-MM`, and `"end": null` means the role is
 `highlights` (per role) and `skills` only appear on the page when they have entries.
 The business card's front uses the current role; `card.back` lists what goes on its back.
 
+`sport` fills the section headed "The Important Stuff". Its `belts` takes entries like `{ "belt": "Purple", "date": "YYYY-MM" }` (white, blue,
+purple, brown or black, oldest first). A year alone works too, and `null` leaves the date off.
+
 ## Development
 
 ```sh
