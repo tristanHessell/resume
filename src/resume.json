@@ -86,11 +86,11 @@
       "end": null,
       "gym": { "name": "Training Grounds", "logo": "training-grounds.png" },
       "belts": [
-        { "belt": "White", "gym": "Legion 13, Perth, Western Australia", "date": null },
-        { "belt": "Blue", "gym": "Legion 13, Perth, Western Australia", "date": null },
-        { "belt": "Purple", "gym": "Legion 13, Perth, Western Australia", "date": null },
-        { "belt": "Brown", "gym": "Training Grounds", "date": null },
-        { "belt": "Black", "gym": "Training Grounds", "date": "2022" }
+        { "belt": "Black", "gym": "Training Grounds, Sydney, NSW", "date": "2022" },
+        { "belt": "Brown", "gym": "Training Grounds, Sydney, NSW", "date": null },
+        { "belt": "Purple", "gym": "Legion 13, Perth, WA", "date": null },
+        { "belt": "Blue", "gym": "Legion 13, Perth, WA", "date": null },
+        { "belt": "White", "gym": "Legion 13, Perth, WA", "date": null }
       ],
       "highlights": []
     },

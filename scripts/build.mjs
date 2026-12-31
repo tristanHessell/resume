@@ -136,12 +136,12 @@ const belt = (b, since = '') => `
             ${b.gym ? `<span class="gym">${esc(b.gym)}</span>` : ''}
           </li>`;
 
-// The current belt (last in the list) always shows; the ones before it expand.
-const belts = (items) => `<ol class="belts current-belt" role="list">${belt(items.at(-1), 'since ')}
+// The current belt (first in the list) always shows; the earlier ones expand.
+const belts = (items) => `<ol class="belts current-belt" role="list">${belt(items[0], 'since ')}
           </ol>
           ${items.length > 1 ? `<details class="more earlier-belts">
             <summary>Earlier belts</summary>
-            <ol class="belts" role="list">${list(items.slice(0, -1), (b) => belt(b))}
+            <ol class="belts" role="list">${list(items.slice(1), (b) => belt(b))}
             </ol>
           </details>` : ''}`;
 
