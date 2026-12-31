@@ -96,7 +96,7 @@ const html = `<!doctype html>
       <h2 id="experience">Experience</h2>${list(resume.experience, job)}
     </section>
     ${resume.sport?.length ? `<section aria-labelledby="sport">
-      <h2 id="sport">Sport</h2>${list(resume.sport, sport)}
+      <h2 id="sport">The Important Stuff</h2>${list(resume.sport, sport)}
     </section>` : ''}
     ${resume.skills?.length ? `<section aria-labelledby="skills">
       <h2 id="skills">Skills</h2>
