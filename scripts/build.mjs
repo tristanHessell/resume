@@ -1,5 +1,6 @@
 // Renders src/resume.json to a static page in dist/, so the full resume is
 // readable without JavaScript, then makes the PDF and link preview image from it.
+import { createHash } from 'node:crypto';
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { duration } from '../src/duration.js';
 import { renderFiles } from './render.mjs';
@@ -7,6 +8,15 @@ import { renderFiles } from './render.mjs';
 const root = new URL('../', import.meta.url);
 const dist = new URL('dist/', root);
 const resume = JSON.parse(await readFile(new URL('src/resume.json', root), 'utf8'));
+
+// Browsers may reuse a cached file for 10 minutes on GitHub Pages. Changing the
+// address with the content stops a new page from using old styles or scripts.
+const versioned = (name, content) =>
+  `${name}?v=${createHash('sha256').update(content).digest('hex').slice(0, 10)}`;
+const source = (name) => readFile(new URL(`src/${name}`, root), 'utf8');
+const styles = await source('styles.css');
+const script = (await source('main.js'))
+  .replace('./duration.js', versioned('./duration.js', await source('duration.js')));
 
 const esc = (value) =>
   String(value).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -180,8 +190,8 @@ const html = `<!doctype html>
     } catch {}
   </script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-  <script type="module" src="main.js"></script>
+  <link rel="stylesheet" href="${versioned('styles.css', styles)}">
+  <script type="module" src="${versioned('main.js', script)}"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to main content</a>
@@ -233,7 +243,9 @@ const html = `<!doctype html>
 await rm(dist, { recursive: true, force: true });
 await mkdir(dist, { recursive: true });
 await writeFile(new URL('index.html', dist), html);
-for (const file of ['styles.css', 'main.js', 'duration.js', 'favicon.svg']) {
+await writeFile(new URL('styles.css', dist), styles);
+await writeFile(new URL('main.js', dist), script);
+for (const file of ['duration.js', 'favicon.svg']) {
   await cp(new URL(`src/${file}`, root), new URL(file, dist));
 }
 await cp(new URL('src/logos/', root), new URL('logos/', dist), { recursive: true });
