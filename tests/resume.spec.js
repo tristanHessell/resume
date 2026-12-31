@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { duration } from '../src/duration.js';
@@ -160,11 +161,15 @@ for (const width of [320, 1440]) {
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
 
-      await page.keyboard.press('Enter');
+      // Paper only gets the current belt, even with the list open
+      await page.emulateMedia({ media: 'print' });
+      await expect(page.getByText('Black belt', { exact: true })).toBeVisible();
       await expect(earlier).toHaveCount(0);
 
-      await page.emulateMedia({ media: 'print' });
-      await expect(page.getByText('Brown belt')).toBeVisible();
+      await page.emulateMedia({ media: 'screen' });
+      await expect(earlier).toHaveCount(4);
+      await toggle.click();
+      await expect(earlier).toHaveCount(0);
     });
   }
 }
@@ -186,6 +191,29 @@ test('every logo loads', async ({ page }) => {
     Promise.all(imgs.map((img) => img.decode().then(() => img.naturalWidth))));
   expect(widths.length).toBeGreaterThan(0);
   expect(widths.every((width) => width > 0)).toBe(true);
+});
+
+test('link previews point at a real image of the stated size', async ({ page, request }) => {
+  await page.goto('./');
+  const og = (name) => page.locator(`meta[property="og:${name}"]`).getAttribute('content');
+  const site = await og('url');
+  const image = await og('image');
+  expect(image.startsWith(site)).toBe(true);
+  const response = await request.get(`./${image.slice(site.length)}`);
+  expect(response.headers()['content-type']).toBe('image/png');
+  // A PNG stores its width and height at bytes 16 and 20.
+  const png = await response.body();
+  expect(String(png.readUInt32BE(16))).toBe(await og('image:width'));
+  expect(String(png.readUInt32BE(20))).toBe(await og('image:height'));
+});
+
+test('the PDF downloads', async ({ page }) => {
+  await page.goto('./');
+  const downloading = page.waitForEvent('download');
+  await page.getByRole('link', { name: 'Download PDF' }).click();
+  const download = await downloading;
+  expect(download.suggestedFilename()).toBe('tristan-hessell-resume.pdf');
+  expect((await readFile(await download.path())).subarray(0, 5).toString()).toBe('%PDF-');
 });
 
 test('durations', () => {

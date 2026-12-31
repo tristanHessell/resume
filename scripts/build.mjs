@@ -1,7 +1,8 @@
 // Renders src/resume.json to a static page in dist/, so the full resume is
-// readable without JavaScript.
+// readable without JavaScript, then makes the PDF and link preview image from it.
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { duration } from '../src/duration.js';
+import { renderFiles } from './render.mjs';
 
 const root = new URL('../', import.meta.url);
 const dist = new URL('dist/', root);
@@ -29,13 +30,24 @@ const logo = (file) =>
 const gymLogo = (g) =>
   `<img class="logo wide" src="logos/${esc(g.logo)}" alt="${esc(g.name)}" width="790" height="298">`;
 
+const highlights = (items) =>
+  items?.length ? `<ul class="highlights">${list(items, (h) => `<li>${esc(h)}</li>`)}</ul>` : '';
+
+// Extra detail for the web page only: it expands on screen and is left out of the PDF.
+const more = (items, about) =>
+  items?.length ? `<details class="more">
+            <summary>More detail<span class="visually-hidden"> about ${esc(about)}</span></summary>
+            ${highlights(items)}
+          </details>` : '';
+
 const role = (r) => `
         <li class="entry">
           <h4>${esc(r.title)}</h4>
           <p class="when">${dates(r)}
             <span class="length"${r.end ? '' : ` data-since="${esc(r.start)}"`}>${duration(r.start, r.end)}</span>
           </p>
-          ${r.highlights?.length ? `<ul class="highlights">${list(r.highlights, (h) => `<li>${esc(h)}</li>`)}</ul>` : ''}
+          ${highlights(r.highlights)}
+          ${more(r.more, r.title)}
         </li>`;
 
 const job = (j) => `
@@ -48,6 +60,9 @@ const job = (j) => `
         <ol class="roles" role="list">${list(j.roles, role)}
         </ol>
       </article>`;
+
+const pdf = `${resume.name.toLowerCase().replaceAll(' ', '-')}-resume.pdf`;
+const pageTitle = `${resume.name} – ${resume.headline}`;
 
 const currentJob = resume.experience.find((j) => j.roles.some((r) => !r.end));
 const currentRole = currentJob?.roles.find((r) => !r.end);
@@ -87,7 +102,7 @@ const beltList = (items) => `<ol class="belts" role="list">${list(items, belt)}
 
 // The current belt (last in the list) always shows; the ones before it expand.
 const belts = (items) => `${beltList(items.slice(-1))}
-          ${items.length > 1 ? `<details class="earlier-belts">
+          ${items.length > 1 ? `<details class="more earlier-belts">
             <summary>Earlier belts</summary>
             ${beltList(items.slice(0, -1))}
           </details>` : ''}`;
@@ -99,7 +114,8 @@ const sport = (s) => `
           <h3>${esc(s.name)}</h3>
           ${s.about ? `<p>${esc(s.about)}</p>` : ''}
           ${s.belts?.length ? belts(s.belts) : ''}
-          ${s.highlights?.length ? `<ul class="highlights">${list(s.highlights, (h) => `<li>${esc(h)}</li>`)}</ul>` : ''}
+          ${highlights(s.highlights)}
+          ${more(s.more, s.name)}
         </div>
       </article>`;
 
@@ -108,8 +124,20 @@ const html = `<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${esc(resume.name)} – ${esc(resume.headline)}</title>
+  <title>${esc(pageTitle)}</title>
   <meta name="description" content="${esc(resume.summary)}">
+  <link rel="canonical" href="${esc(resume.url)}">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_AU">
+  <meta property="og:url" content="${esc(resume.url)}">
+  <meta property="og:title" content="${esc(pageTitle)}">
+  <meta property="og:description" content="${esc(resume.summary)}">
+  <meta property="og:image" content="${esc(new URL('preview.png', resume.url))}">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${esc(`Business card for ${pageTitle}`)}">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="color-scheme" content="light dark">
   <script>
     // Runs before first paint so a saved theme never flashes the wrong colours.
@@ -135,7 +163,10 @@ const html = `<!doctype html>
     <ul class="links" role="list">
       ${list(resume.links, (l) => `<li><a href="${esc(l.url)}">${esc(l.label)}</a></li>`)}
     </ul>
-    <button type="button" class="button card-open" aria-haspopup="dialog" hidden>View as business card</button>
+    <div class="actions">
+      <a class="button" href="${esc(pdf)}" download>Download PDF</a>
+      <button type="button" class="button card-open" aria-haspopup="dialog" hidden>View as business card</button>
+    </div>
   </header>
   <main id="main" tabindex="-1">
     <section aria-labelledby="experience">
@@ -176,4 +207,5 @@ await cp(new URL('src/logos/', root), new URL('logos/', dist), { recursive: true
 const font = new URL('node_modules/@fontsource-variable/atkinson-hyperlegible-next/', root);
 await cp(new URL('files/atkinson-hyperlegible-next-latin-wght-normal.woff2', font), new URL('font.woff2', dist));
 await cp(new URL('LICENSE', font), new URL('font-LICENSE.txt', dist));
+await renderFiles(dist, pdf);
 console.log('Built dist/');

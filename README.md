@@ -7,6 +7,9 @@ published to https://tristanhessell.github.io/resume/.
 
 Edit `src/resume.json`. Dates are `YYYY-MM`, and `"end": null` means the role is current.
 `highlights` (per role) and `skills` only appear on the page when they have entries.
+`more` (per role or sport) is a list like `highlights`, but for the web page only: it sits behind
+"More detail" and stays out of the PDF. The PDF must be one A4 page, so the build fails if it
+runs over; move entries from `highlights` to `more` to fix it.
 `logo` (per company or school) names a file in `src/logos/`; leave it out to show none.
 Square icons that read on both light and dark backgrounds work best.
 The business card's front uses the current role; `card.back` lists what goes on its back.
@@ -16,11 +19,15 @@ purple, brown or black, oldest first). The last one is always shown; the rest go
 "Earlier belts" list. A year alone works too, and `null` leaves the date off. `gym` is optional.
 A sport's own `gym` (`{ "name": …, "logo": … }`) shows a wide logo beside it, on a dark tile.
 
+`url` is where the site is published; link previews need it. Each build also makes the
+"Download PDF" file from the print styles, and `preview.png` (the image shown when the link is
+shared) from the front of the business card.
+
 ## Development
 
 ```sh
 npm install
-npx playwright install chromium   # once, for the tests
+npx playwright install chromium   # once, for the build and tests
 npm start                         # build and serve at http://localhost:4173
 npm test                          # accessibility, reflow, theme and keyboard checks
 ```
