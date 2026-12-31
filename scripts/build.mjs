@@ -21,6 +21,10 @@ const time = (value) =>
 const dates = ({ start, end }) =>
   `${time(start)} <span aria-hidden="true">–</span><span class="visually-hidden">to</span> ${time(end)}`;
 
+// Decorative: the name is always next to it, so screen readers skip it.
+const logo = (file) =>
+  file ? `<img class="logo" src="logos/${esc(file)}" alt="" width="48" height="48">` : '';
+
 const role = (r) => `
         <li class="entry">
           <h4>${esc(r.title)}</h4>
@@ -33,6 +37,7 @@ const role = (r) => `
 const job = (j) => `
       <article class="job">
         <div class="company">
+          ${logo(j.logo)}
           <h3>${esc(j.company)}</h3>
           ${j.about ? `<p>${esc(j.about)}</p>` : ''}
         </div>
@@ -139,10 +144,15 @@ const html = `<!doctype html>
     </section>` : ''}
     <section aria-labelledby="education">
       <h2 id="education">Education</h2>
-      ${list(resume.education, (e) => `<article class="entry">
-        <h3>${esc(e.institution)}</h3>
-        <p class="when">${dates(e)}</p>
-        <p>${esc(e.qualification)}</p>
+      ${list(resume.education, (e) => `<article class="job">
+        <div class="company">
+          ${logo(e.logo)}
+          <h3>${esc(e.institution)}</h3>
+        </div>
+        <div class="entry">
+          <h4>${esc(e.qualification)}</h4>
+          <p class="when">${dates(e)}</p>
+        </div>
       </article>`)}
     </section>
   </main>${card}
@@ -156,6 +166,7 @@ await writeFile(new URL('index.html', dist), html);
 for (const file of ['styles.css', 'main.js', 'duration.js', 'favicon.svg']) {
   await cp(new URL(`src/${file}`, root), new URL(file, dist));
 }
+await cp(new URL('src/logos/', root), new URL('logos/', dist), { recursive: true });
 const font = new URL('node_modules/@fontsource-variable/atkinson-hyperlegible-next/', root);
 await cp(new URL('files/atkinson-hyperlegible-next-latin-wght-normal.woff2', font), new URL('font.woff2', dist));
 await cp(new URL('LICENSE', font), new URL('font-LICENSE.txt', dist));

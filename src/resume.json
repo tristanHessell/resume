@@ -13,6 +13,7 @@
   "experience": [
     {
       "company": "Alteryx",
+      "logo": "alteryx.svg",
       "about": "Analytics software. Joined through its acquisition of Hyper Anna.",
       "roles": [
         { "title": "Software Engineering Manager", "start": "2021-10", "end": null, "highlights": [] }
@@ -27,6 +28,7 @@
     },
     {
       "company": "Smokeball",
+      "logo": "smokeball.svg",
       "about": "Legal and conveyancing software.",
       "roles": [
         { "title": "Senior Software Engineer", "start": "2019-01", "end": "2020-07", "highlights": [] },
@@ -56,6 +58,7 @@
   "education": [
     {
       "institution": "Curtin University",
+      "logo": "curtin.svg",
       "qualification": "Bachelor of Engineering, Software Engineering",
       "start": "2011",
       "end": "2014"

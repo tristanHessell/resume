@@ -128,6 +128,14 @@ test.describe('without JavaScript', () => {
   });
 });
 
+test('every logo loads', async ({ page }) => {
+  await page.goto('./');
+  const widths = await page.locator('.logo').evaluateAll((imgs) =>
+    Promise.all(imgs.map((img) => img.decode().then(() => img.naturalWidth))));
+  expect(widths.length).toBeGreaterThan(0);
+  expect(widths.every((width) => width > 0)).toBe(true);
+});
+
 test('durations', () => {
   expect(duration('2020-07', '2021-10')).toBe('1 year 3 months');
   expect(duration('2019-01', '2021-01')).toBe('2 years');
