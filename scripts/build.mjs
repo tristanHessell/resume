@@ -40,26 +40,55 @@ const more = (items, about) =>
             ${highlights(items)}
           </details>` : '';
 
-const role = (r) => `
-        <li class="entry">
-          <h4>${esc(r.title)}</h4>
-          <p class="when">${dates(r)}
-            <span class="length"${r.end ? '' : ` data-since="${esc(r.start)}"`}>${duration(r.start, r.end)}</span>
-          </p>
-          ${highlights(r.highlights)}
-          ${more(r.more, r.title)}
-        </li>`;
+// Print hides "web-only" entries, so the PDF can stay at one page.
+const jobClass = (inPdf) => (inPdf ? 'job' : 'job web-only');
 
-const job = (j) => `
-      <article class="job">
+// Roles are listed newest first, but a promotion reads oldest to newest.
+// Each role is its own span, so a narrow screen breaks the line at the arrow.
+const promotions = (roles) => roles.map((r) => r.title).reverse()
+  .map((title, i) => `<span class="role">${i ? '<span class="visually-hidden">promoted to </span><span aria-hidden="true">→</span> ' : ''}${esc(title)}</span>`)
+  .join(' ');
+
+// One entry per company, covering the whole time there.
+const job = (j) => {
+  const start = j.roles.at(-1).start;
+  const { end } = j.roles[0];
+  return `
+      <article class="${jobClass(j.pdf ?? true)}">
         <div class="company">
           ${logo(j.logo)}
           <h3>${esc(j.company)}</h3>
           ${j.about ? `<p>${esc(j.about)}</p>` : ''}
         </div>
-        <ol class="roles" role="list">${list(j.roles, role)}
-        </ol>
+        <div class="entry">
+          <h4>${promotions(j.roles)}</h4>
+          <p class="when">${dates({ start, end })}
+            <span class="length"${end ? '' : ` data-since="${esc(start)}"`}>${duration(start, end)}</span>
+          </p>
+          ${highlights(j.roles.flatMap((r) => r.highlights ?? []))}
+          ${more(j.roles.flatMap((r) => r.more ?? []), j.company)}
+        </div>
       </article>`;
+};
+
+// Web only, like all "more" detail. The years show there is no gap without opening it.
+const earlierJobs = (jobs) => {
+  if (!jobs?.length) return '';
+  const roles = jobs.flatMap((j) => j.roles);
+  const from = roles.map((r) => r.start).sort()[0].slice(0, 4);
+  const to = roles.map((r) => r.end).sort().at(-1).slice(0, 4);
+  return `
+      <details class="more earlier-jobs">
+        <summary>Earlier roles, ${from} to ${to}</summary>${list(jobs, job)}
+      </details>`;
+};
+
+// Inlined so the icons take the text colour in each theme.
+const icons = Object.fromEntries(await Promise.all(resume.links.map(async ({ icon }) =>
+  [icon, (await readFile(new URL(`src/icons/${icon}`, root), 'utf8')).trim()])));
+
+// An icon on screen. Paper can't be clicked, so print adds the address.
+const link = (l) => `<li><a href="${esc(l.url)}" title="${esc(l.label)}">${icons[l.icon]}<span class="visually-hidden">${esc(l.label)}</span><span class="address">${esc(l.url.replace(/^https:\/\/(www\.)?|\/$/g, ''))}</span></a></li>`;
 
 const pdf = `${resume.name.toLowerCase().replaceAll(' ', '-')}-resume.pdf`;
 const pageTitle = `${resume.name} – ${resume.headline}`;
@@ -89,34 +118,38 @@ const card = `
     </div>
   </dialog>`;
 
-const belt = (b) => `
+const belt = (b, since = '') => `
           <li>
             <span class="belt" data-belt="${esc(b.belt.toLowerCase())}" aria-hidden="true"></span>
             <span class="belt-name">${esc(b.belt)} belt</span>
+            ${b.date ? `<span class="when">${since}${time(b.date)}</span>` : ''}
             ${b.gym ? `<span class="gym">${esc(b.gym)}</span>` : ''}
-            ${b.date ? `<span class="when">${time(b.date)}</span>` : ''}
           </li>`;
 
-const beltList = (items) => `<ol class="belts" role="list">${list(items, belt)}
-          </ol>`;
-
 // The current belt (last in the list) always shows; the ones before it expand.
-const belts = (items) => `${beltList(items.slice(-1))}
+const belts = (items) => `<ol class="belts current-belt" role="list">${belt(items.at(-1), 'since ')}
+          </ol>
           ${items.length > 1 ? `<details class="more earlier-belts">
             <summary>Earlier belts</summary>
-            ${beltList(items.slice(0, -1))}
+            <ol class="belts" role="list">${list(items.slice(0, -1), (b) => belt(b))}
+            </ol>
           </details>` : ''}`;
 
+// Laid out like a job: the dates go under the logo, with the role beside them.
 const sport = (s) => `
-      <article class="job">
+      <article class="${jobClass(s.pdf ?? true)}">
         <div class="company">
           ${s.gym ? gymLogo(s.gym) : ''}
           <h3>${esc(s.name)}</h3>
           ${s.about ? `<p>${esc(s.about)}</p>` : ''}
+        </div>
+        ${s.role ? `<div class="entry">
+          <h4>${esc(s.role)}</h4>
+          <p class="when">${dates(s)}</p>
           ${s.belts?.length ? belts(s.belts) : ''}
           ${highlights(s.highlights)}
           ${more(s.more, s.name)}
-        </div>
+        </div>` : `${highlights(s.highlights)}${more(s.more, s.name)}`}
       </article>`;
 
 const html = `<!doctype html>
@@ -160,17 +193,17 @@ const html = `<!doctype html>
     <h1>${esc(resume.name)}</h1>
     <p class="headline">${esc(resume.headline)}, ${esc(resume.location)}</p>
     <p class="summary">${esc(resume.summary)}</p>
-    <ul class="links" role="list">
-      ${list(resume.links, (l) => `<li><a href="${esc(l.url)}">${esc(l.label)}</a></li>`)}
-    </ul>
     <div class="actions">
       <a class="button" href="${esc(pdf)}" download>Download PDF</a>
       <button type="button" class="button card-open" aria-haspopup="dialog" hidden>View as business card</button>
+      <ul class="links" role="list">
+        ${list(resume.links, link)}
+      </ul>
     </div>
   </header>
   <main id="main" tabindex="-1">
     <section aria-labelledby="experience">
-      <h2 id="experience">Experience</h2>${list(resume.experience, job)}
+      <h2 id="experience"><span class="print-only">Selected </span>Experience</h2>${list(resume.experience, job)}${earlierJobs(resume.earlierExperience)}
     </section>
     ${resume.sport?.length ? `<section aria-labelledby="sport">
       <h2 id="sport">The Important Stuff</h2>${list(resume.sport, sport)}

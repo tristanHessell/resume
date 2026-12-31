@@ -6,7 +6,8 @@ export function duration(start, end, now = new Date()) {
     const [year, month] = value.split('-').map(Number);
     return year * 12 + month - 1;
   };
-  const total = Math.max(1, months(end) - months(start));
+  // Counts both the first and last month, as LinkedIn does.
+  const total = Math.max(1, months(end) - months(start) + 1);
   const unit = (n, name) => (n ? `${n} ${name}${n === 1 ? '' : 's'}` : '');
   return [unit(Math.floor(total / 12), 'year'), unit(total % 12, 'month')].filter(Boolean).join(' ');
 }

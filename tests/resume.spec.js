@@ -174,6 +174,25 @@ for (const width of [320, 1440]) {
   }
 }
 
+for (const width of [320, 1440]) {
+  for (const colorScheme of ['light', 'dark']) {
+    test(`earlier roles expand on the web and stay off paper: ${width}px ${colorScheme}`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+      await page.goto('./');
+      const intern = page.getByRole('heading', { name: 'Research Intern' });
+      await expect(intern).toBeHidden();
+      await page.getByText('Earlier roles, 2013 to 2016').click();
+      await expect(intern).toBeVisible();
+      expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+
+      await page.emulateMedia({ media: 'print' });
+      await expect(intern).toBeHidden();
+    });
+  }
+}
+
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
   test('the resume is readable and the inert controls are hidden', async ({ page }) => {
@@ -216,8 +235,63 @@ test('the PDF downloads', async ({ page }) => {
   expect((await readFile(await download.path())).subarray(0, 5).toString()).toBe('%PDF-');
 });
 
+test('profile links are icons on screen and show their address on paper', async ({ page }) => {
+  await page.goto('./');
+  for (const [name, address] of [['LinkedIn', 'linkedin.com/in/tristan-hessell'], ['GitHub', 'github.com/tristanhessell']]) {
+    const link = page.getByRole('banner').getByRole('link', { name, exact: true });
+    await expect(link).toHaveAttribute('href', new RegExp(address));
+    const { width, height } = await link.boundingBox();
+    expect(Math.min(width, height)).toBeGreaterThanOrEqual(44);
+    await expect(page.getByText(address)).toBeHidden();
+  }
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.getByText('linkedin.com/in/tristan-hessell')).toBeVisible();
+  await expect(page.getByText('github.com/tristanhessell')).toBeVisible();
+});
+
+test('a promotion shows as one entry with the total time', async ({ page }) => {
+  await page.goto('./');
+  const smokeball = page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'Smokeball' }) });
+  await expect(smokeball.getByRole('heading', { level: 4 }))
+    .toHaveAccessibleName('Software Engineer promoted to Senior Software Engineer');
+  await expect(smokeball.locator('.when')).toContainText(/Jul 2016\D*Jul 2020\s*4 years 1 month/);
+});
+
+test('the current belt has its name level with it', async ({ page }) => {
+  await page.goto('./');
+  const current = page.locator('.current-belt');
+  await expect(current).toContainText(/Black belt\s*since 2022\s*Training Grounds/);
+  const middle = async (part) => {
+    const { y, height } = await current.locator(part).boundingBox();
+    return y + height / 2;
+  };
+  for (const media of ['screen', 'print']) {
+    await page.emulateMedia({ media });
+    expect(Math.abs(await middle('.belt') - await middle('.belt-name'))).toBeLessThanOrEqual(1);
+  }
+  await expect(current.getByText('Training Grounds')).toBeHidden();
+});
+
+test('paper gets a selection', async ({ page }) => {
+  await page.goto('./');
+  const tableTennis = page.getByRole('heading', { name: 'Table tennis' });
+  await expect(page.getByRole('heading', { name: 'Experience', exact: true })).toBeVisible();
+  await expect(tableTennis).toBeVisible();
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.getByRole('heading', { name: 'Selected Experience', exact: true })).toBeVisible();
+  await expect(tableTennis).toBeHidden();
+  await expect(page.getByRole('heading', { name: 'IR', exact: true })).toBeHidden();
+});
+
 test('durations', () => {
-  expect(duration('2020-07', '2021-10')).toBe('1 year 3 months');
-  expect(duration('2019-01', '2021-01')).toBe('2 years');
-  expect(duration('2026-01', null, new Date(2026, 1, 15))).toBe('1 month');
+  // As shown on LinkedIn
+  expect(duration('2019-01', '2020-07')).toBe('1 year 7 months');
+  expect(duration('2016-07', '2019-01')).toBe('2 years 7 months');
+  expect(duration('2015-02', '2016-07')).toBe('1 year 6 months');
+  expect(duration('2014-02', '2014-11')).toBe('10 months');
+  expect(duration('2013-12', '2014-02')).toBe('3 months');
+
+  expect(duration('2019-01', '2020-12')).toBe('2 years');
+  expect(duration('2026-01', null, new Date(2026, 0, 15))).toBe('1 month');
+  expect(duration('2026-01', null, new Date(2026, 1, 15))).toBe('2 months');
 });
