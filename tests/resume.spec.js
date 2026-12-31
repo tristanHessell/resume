@@ -13,7 +13,7 @@ for (const width of [320, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 800 });
       await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
       await page.goto('./');
-      await expect(page.getByRole('group', { name: 'Theme' })).toBeVisible();
+      await expect(page.getByRole('switch', { name: 'Dark theme' })).toBeVisible();
       const { violations } = await new AxeBuilder({ page }).analyze();
       expect(violations).toEqual([]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
@@ -24,29 +24,46 @@ for (const width of [320, 390, 768, 1440]) {
 test('chosen theme overrides the system and survives a reload', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
   await page.goto('./');
+  const toggle = page.getByRole('switch', { name: 'Dark theme' });
+  await expect(toggle).not.toBeChecked();
   const light = await background(page);
-  await page.getByRole('radio', { name: 'Dark' }).check();
+  await toggle.check();
   const dark = await background(page);
   expect(dark).not.toBe(light);
 
   await page.reload();
   expect(await background(page)).toBe(dark);
-  await expect(page.getByRole('radio', { name: 'Dark' })).toBeChecked();
+  await expect(toggle).toBeChecked();
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-
-  await page.getByRole('radio', { name: 'System' }).check();
-  expect(await background(page)).toBe(light);
 });
 
-test('keyboard: skip link comes first, arrows change the theme', async ({ page }) => {
+test('theme follows the system until changed, and again once switched back', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
+  await page.goto('./');
+  const toggle = page.getByRole('switch', { name: 'Dark theme' });
+  await expect(toggle).toBeChecked();
+  const dark = await background(page);
+  await toggle.uncheck();
+  expect(await background(page)).not.toBe(dark);
+  await toggle.check();
+  expect(await background(page)).toBe(dark);
+
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expect(toggle).not.toBeChecked();
+  expect(await background(page)).not.toBe(dark);
+});
+
+test('keyboard: skip link comes first, space changes the theme', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('./');
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: 'Skip to main content' })).toBeFocused();
   await expect(page.getByRole('link', { name: 'Skip to main content' })).toBeInViewport();
   await page.keyboard.press('Tab');
-  await expect(page.getByRole('radio', { name: 'System' })).toBeFocused();
-  await page.keyboard.press('ArrowRight');
-  await expect(page.getByRole('radio', { name: 'Light' })).toBeChecked();
+  const toggle = page.getByRole('switch', { name: 'Dark theme' });
+  await expect(toggle).toBeFocused();
+  await page.keyboard.press('Space');
+  await expect(toggle).toBeChecked();
 });
 
 for (const width of [320, 1440]) {
@@ -199,7 +216,7 @@ test.describe('without JavaScript', () => {
     await page.goto('./');
     await expect(page.getByRole('heading', { name: 'Experience' })).toBeVisible();
     await expect(page.getByRole('article').first()).toBeVisible();
-    await expect(page.getByText('Theme')).toBeHidden();
+    await expect(page.locator('.theme')).toBeHidden();
     await expect(page.getByText('View as business card')).toBeHidden();
   });
 });

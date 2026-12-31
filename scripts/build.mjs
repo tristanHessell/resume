@@ -84,7 +84,7 @@ const earlierJobs = (jobs) => {
 };
 
 // Inlined so the icons take the text colour in each theme.
-const icons = Object.fromEntries(await Promise.all(resume.links.map(async ({ icon }) =>
+const icons = Object.fromEntries(await Promise.all(['sun.svg', 'moon.svg', ...resume.links.map((l) => l.icon)].map(async (icon) =>
   [icon, (await readFile(new URL(`src/icons/${icon}`, root), 'utf8')).trim()])));
 
 // An icon on screen. Paper can't be clicked, so print adds the address.
@@ -186,10 +186,10 @@ const html = `<!doctype html>
 <body>
   <a class="skip" href="#main">Skip to main content</a>
   <header>
-    <fieldset class="theme" hidden>
-      <legend>Theme</legend>
-      ${list(['System', 'Light', 'Dark'], (t) => `<label><input type="radio" name="theme" value="${t.toLowerCase()}"><span>${t}</span></label>`)}
-    </fieldset>
+    <label class="theme" hidden>
+      <input type="checkbox" role="switch" aria-label="Dark theme">
+      <span class="track">${icons['sun.svg']}${icons['moon.svg']}</span>
+    </label>
     <h1>${esc(resume.name)}</h1>
     <p class="headline">${esc(resume.headline)}, ${esc(resume.location)}</p>
     <p class="summary">${esc(resume.summary)}</p>

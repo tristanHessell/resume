@@ -61,38 +61,32 @@ main:focus { outline: none; }
 }
 .skip:not(:focus) { transform: translateY(-200%); }
 
-/* Theme picker: native radios, styled as one segmented control */
-.theme {
-  display: flex;
-  align-items: center;
-  width: fit-content;
-  margin-left: auto;
-  padding: 0;
-  border: 0;
-  font-size: 1rem;
-}
+/* Theme toggle: a native checkbox under a sun and moon; the thumb sits behind the current one */
+.theme { position: relative; display: block; width: fit-content; margin-left: auto; }
 .theme[hidden] { display: none; }
-.theme legend { float: left; margin-right: 0.75rem; padding: 0; color: var(--muted); }
-.theme label { position: relative; cursor: pointer; }
 .theme input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-.theme span {
-  display: block;
-  min-height: 2.75rem;
-  padding: 0.5rem 0.8rem;
+.track {
+  position: relative;
+  display: flex;
   border: 1px solid var(--control);
-  margin-left: -1px;
+  border-radius: 99rem;
+  color: var(--muted);
+  pointer-events: none;
 }
-.theme label:first-of-type span { border-radius: 0.4rem 0 0 0.4rem; }
-.theme label:last-of-type span { border-radius: 0 0.4rem 0.4rem 0; }
-.theme input:checked + span {
+.track::before {
+  content: '';
+  position: absolute;
+  inset: 0.2rem auto 0.2rem 0.2rem;
+  width: 2.35rem;
+  border-radius: 50%;
   background: var(--accent);
-  border-color: var(--accent);
-  color: var(--on-accent);
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
 }
-.theme input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 3px; }
-.theme label:focus-within { z-index: 1; }
+.track svg { position: relative; width: 2.75rem; height: 2.75rem; padding: 0.75rem; }
+.theme input:checked + .track::before { transform: translateX(2.75rem); }
+.theme input:not(:checked) + .track svg:first-child,
+.theme input:checked + .track svg:last-child { color: var(--on-accent); }
+.theme input:hover + .track { border-color: var(--accent); }
+.theme input:focus-visible + .track { outline: 3px solid var(--accent); outline-offset: 3px; }
 
 h1 {
   margin-top: clamp(2rem, 8vw, 5rem);
@@ -238,13 +232,14 @@ h4 { font-size: 1.2rem; font-weight: 600; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  a, .theme span { transition: color 0.15s, background-color 0.15s; }
+  a, .track svg { transition: color 0.15s, background-color 0.15s; }
+  .track::before { transition: transform 0.15s; }
   .face { transition: transform 0.6s ease-in-out; }
 }
 
 /* Windows high contrast drops backgrounds, so mark the selection by border */
 @media (forced-colors: active) {
-  .theme input:checked + span { border: 3px solid Highlight; }
+  .track::before { border: 3px solid Highlight; }
   .face { border-color: CanvasText; }
   .belt { forced-color-adjust: none; }
 }

@@ -5,19 +5,30 @@ for (const el of document.querySelectorAll('[data-since]')) {
 }
 
 const root = document.documentElement;
-const picker = document.querySelector('.theme');
-picker.querySelector(`[value="${root.dataset.theme ?? 'system'}"]`).checked = true;
+const themeToggle = document.querySelector('.theme');
+const darkSwitch = themeToggle.querySelector('input');
+const systemDark = matchMedia('(prefers-color-scheme: dark)');
+const systemTheme = () => (systemDark.matches ? 'dark' : 'light');
 
-picker.addEventListener('change', ({ target }) => {
-  if (target.value === 'system') delete root.dataset.theme;
-  else root.dataset.theme = target.value;
+const showTheme = () => { darkSwitch.checked = (root.dataset.theme ?? systemTheme()) === 'dark'; };
+showTheme();
+systemDark.addEventListener('change', showTheme);
+
+// Only a choice that differs from the system is kept, so switching back
+// returns to following the system.
+darkSwitch.addEventListener('change', () => {
+  const theme = darkSwitch.checked ? 'dark' : 'light';
+  const followSystem = theme === systemTheme();
+  if (followSystem) delete root.dataset.theme;
+  else root.dataset.theme = theme;
   try {
-    localStorage.setItem('theme', target.value);
+    if (followSystem) localStorage.removeItem('theme');
+    else localStorage.setItem('theme', theme);
   } catch {
     // Storage can be blocked; the choice still applies to this visit.
   }
 });
-picker.hidden = false;
+themeToggle.hidden = false;
 
 const dialog = document.querySelector('#card');
 const front = dialog.querySelector('.front');
