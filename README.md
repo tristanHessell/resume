@@ -11,9 +11,10 @@ Edit `src/resume.json`. Dates are `YYYY-MM`, and `"end": null` means the role is
 Square icons that read on both light and dark backgrounds work best.
 The business card's front uses the current role; `card.back` lists what goes on its back.
 
-`sport` fills the section headed "The Important Stuff". Its `belts` takes entries like `{ "belt": "Purple", "date": "YYYY-MM" }` (white, blue,
+`sport` fills the section headed "The Important Stuff". Its `belts` takes entries like `{ "belt": "Purple", "gym": "Gym name", "date": "YYYY-MM" }` (white, blue,
 purple, brown or black, oldest first). The last one is always shown; the rest go in an expandable
-"Earlier belts" list. A year alone works too, and `null` leaves the date off.
+"Earlier belts" list. A year alone works too, and `null` leaves the date off. `gym` is optional.
+A sport's own `gym` (`{ "name": …, "logo": … }`) shows a wide logo beside it, on a dark tile.
 
 ## Development
 
