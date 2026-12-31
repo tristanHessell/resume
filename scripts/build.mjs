@@ -25,6 +25,10 @@ const dates = ({ start, end }) =>
 const logo = (file) =>
   file ? `<img class="logo" src="logos/${esc(file)}" alt="" width="48" height="48">` : '';
 
+// Not decorative: the heading next to it names the sport, not the gym.
+const gymLogo = (g) =>
+  `<img class="logo wide" src="logos/${esc(g.logo)}" alt="${esc(g.name)}" width="790" height="298">`;
+
 const role = (r) => `
         <li class="entry">
           <h4>${esc(r.title)}</h4>
@@ -74,6 +78,7 @@ const belt = (b) => `
           <li>
             <span class="belt" data-belt="${esc(b.belt.toLowerCase())}" aria-hidden="true"></span>
             <span class="belt-name">${esc(b.belt)} belt</span>
+            ${b.gym ? `<span class="gym">${esc(b.gym)}</span>` : ''}
             ${b.date ? `<span class="when">${time(b.date)}</span>` : ''}
           </li>`;
 
@@ -90,6 +95,7 @@ const belts = (items) => `${beltList(items.slice(-1))}
 const sport = (s) => `
       <article class="job">
         <div class="company">
+          ${s.gym ? gymLogo(s.gym) : ''}
           <h3>${esc(s.name)}</h3>
           ${s.about ? `<p>${esc(s.about)}</p>` : ''}
           ${s.belts?.length ? belts(s.belts) : ''}

@@ -104,7 +104,9 @@ for (const width of [320, 1440]) {
       await expect(earlier).toHaveCount(0);
 
       await toggle.click();
-      await expect(earlier).toContainText(['White belt', 'Blue belt', 'Purple belt', 'Brown belt']);
+      await expect(earlier).toContainText([
+        /White belt\s*Legion 13/, /Blue belt\s*Legion 13/, /Purple belt\s*Legion 13/, /Brown belt\s*Training Grounds/,
+      ]);
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
 
