@@ -41,8 +41,40 @@
       "logo": "smokeball.svg",
       "about": "Legal and conveyancing software.",
       "roles": [
-        { "title": "Senior Software Engineer", "start": "2019-01", "end": "2020-07", "highlights": [] },
+        { "title": "Senior Software Engineer", "start": "2019-01", "end": "2020-07", "highlights": [
+          "Controlled migration from AngularJS to React, with steady feature delivery."
+        ], "more": [
+          "Full-stack JavaScript and AWS.",
+          "Kept software quality high throughout the migration."
+        ] },
         { "title": "Software Engineer", "start": "2016-07", "end": "2019-01", "highlights": [] }
+      ]
+    }
+  ],
+  "earlierExperience": [
+    {
+      "company": "IR",
+      "logo": "ir.svg",
+      "roles": [
+        { "title": "Software Engineer", "start": "2015-02", "end": "2016-07", "highlights": [] }
+      ]
+    },
+    {
+      "company": "Curtin University",
+      "logo": "curtin.svg",
+      "roles": [
+        { "title": "Sessional Academic", "start": "2014-02", "end": "2014-11", "highlights": [
+          "Tutored Computing Department units including Object Oriented Programming Design, Requirements Engineering, Software Engineering and Testing, and Database Systems."
+        ] }
+      ]
+    },
+    {
+      "company": "Pawsey Supercomputing Centre",
+      "logo": "pawsey.png",
+      "roles": [
+        { "title": "Research Intern", "start": "2013-12", "end": "2014-02", "highlights": [
+          "Laid the foundations for further research into visualising how collaborative documents evolve."
+        ] }
       ]
     }
   ],

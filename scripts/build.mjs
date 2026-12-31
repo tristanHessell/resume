@@ -61,6 +61,18 @@ const job = (j) => `
         </ol>
       </article>`;
 
+// Web only, like all "more" detail. The years show there is no gap without opening it.
+const earlierJobs = (jobs) => {
+  if (!jobs?.length) return '';
+  const roles = jobs.flatMap((j) => j.roles);
+  const from = roles.map((r) => r.start).sort()[0].slice(0, 4);
+  const to = roles.map((r) => r.end).sort().at(-1).slice(0, 4);
+  return `
+      <details class="more earlier-jobs">
+        <summary>Earlier roles, ${from} to ${to}</summary>${list(jobs, job)}
+      </details>`;
+};
+
 const pdf = `${resume.name.toLowerCase().replaceAll(' ', '-')}-resume.pdf`;
 const pageTitle = `${resume.name} – ${resume.headline}`;
 
@@ -170,7 +182,7 @@ const html = `<!doctype html>
   </header>
   <main id="main" tabindex="-1">
     <section aria-labelledby="experience">
-      <h2 id="experience">Experience</h2>${list(resume.experience, job)}
+      <h2 id="experience">Experience</h2>${list(resume.experience, job)}${earlierJobs(resume.earlierExperience)}
     </section>
     ${resume.sport?.length ? `<section aria-labelledby="sport">
       <h2 id="sport">The Important Stuff</h2>${list(resume.sport, sport)}

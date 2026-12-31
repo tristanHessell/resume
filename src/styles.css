@@ -214,6 +214,7 @@ h4 { font-size: 1.2rem; font-weight: 600; }
 .more summary { width: fit-content; padding-block: 0.5rem; color: var(--accent); cursor: pointer; }
 .more summary:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 .earlier-belts .belts { margin-top: 0.5rem; }
+.earlier-jobs { margin-top: 0; padding-top: 1rem; border-top: 1px solid var(--rule); }
 
 @media (min-width: 44rem) {
   .company, .entry { display: grid; grid-template-columns: 13rem 1fr; column-gap: 2rem; }

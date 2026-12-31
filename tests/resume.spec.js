@@ -174,6 +174,25 @@ for (const width of [320, 1440]) {
   }
 }
 
+for (const width of [320, 1440]) {
+  for (const colorScheme of ['light', 'dark']) {
+    test(`earlier roles expand on the web and stay off paper: ${width}px ${colorScheme}`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+      await page.goto('./');
+      const intern = page.getByRole('heading', { name: 'Research Intern' });
+      await expect(intern).toBeHidden();
+      await page.getByText('Earlier roles, 2013 to 2016').click();
+      await expect(intern).toBeVisible();
+      expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+
+      await page.emulateMedia({ media: 'print' });
+      await expect(intern).toBeHidden();
+    });
+  }
+}
+
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
   test('the resume is readable and the inert controls are hidden', async ({ page }) => {
