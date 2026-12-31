@@ -110,6 +110,31 @@ for (const width of [320, 1440]) {
   }
 }
 
+test('the page only scrolls while no dialog is open', async ({ page }) => {
+  await page.goto('./');
+  const open = page.getByRole('button', { name: 'View as business card' });
+  const card = page.getByRole('dialog', { name: 'Business card' });
+  const scrollY = () => page.evaluate(() => window.scrollY);
+  await page.mouse.move(5, 300);
+  await page.mouse.wheel(0, 100);
+  await expect.poll(scrollY).toBe(100);
+
+  await open.click();
+  await expect(card).toBeVisible();
+  const before = await scrollY();
+  await page.mouse.move(5, 300); // Over the backdrop
+  await page.mouse.wheel(0, 300);
+  await page.keyboard.press('PageDown');
+  await page.waitForTimeout(300); // Long enough for a scroll to have shown up
+  expect(await scrollY()).toBe(before);
+
+  await page.keyboard.press('Escape');
+  await expect(card).toBeHidden();
+  expect(await scrollY()).toBe(before);
+  await page.mouse.wheel(0, 300);
+  await expect.poll(scrollY).toBe(before + 300);
+});
+
 test.describe('on a touchscreen', () => {
   test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 800 } });
   test('swiping sideways flips the business card', async ({ page }) => {
