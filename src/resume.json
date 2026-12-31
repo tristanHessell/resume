@@ -9,7 +9,7 @@
     { "label": "GitHub", "icon": "github.svg", "url": "https://github.com/tristanhessell" }
   ],
   "card": {
-    "back": ["Brazilian jiu-jitsu black belt", "Brazilian jiu-jitsu coach"]
+    "back": ["Brazilian jiu-jitsu coach"]
   },
   "experience": [
     {

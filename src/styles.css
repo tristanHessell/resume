@@ -125,7 +125,7 @@ h1 {
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 1rem; }
 a.button { text-decoration: none; }
 
-/* Business card: printed colours, so it looks the same in both themes */
+/* Business card: printed colours in the light theme, the page's navy and gold in the dark one */
 .card-dialog {
   width: min(36rem, 100vw - 1.5rem);
   max-width: none;
@@ -156,9 +156,9 @@ a.button { text-decoration: none; }
   backface-visibility: hidden;
 }
 .face :focus-visible { outline-color: currentColor; }
-.front { background: #1f47b8; color: #fff; transform: rotateY(var(--turn, 0deg)); }
-.back { border-color: #b9b5a8; background: #f7f5ef; color: #17191a; transform: rotateY(calc(var(--turn, 0deg) + 180deg)); }
-.card-name { font-size: clamp(2rem, 9vw, 3.5rem); font-weight: 750; letter-spacing: -0.035em; line-height: 0.98; }
+.front { border-color: light-dark(transparent, var(--rule)); background: light-dark(#1f47b8, #16295c); color: light-dark(#fff, var(--text)); transform: rotateY(var(--turn, 0deg)); }
+.back { border-color: light-dark(#b9b5a8, var(--rule)); background: light-dark(#f7f5ef, #18223a); color: light-dark(#17191a, var(--text)); transform: rotateY(calc(var(--turn, 0deg) + 180deg)); }
+.card-name { color: light-dark(#fff, var(--accent)); font-size: clamp(2rem, 9vw, 3.5rem); font-weight: 750; letter-spacing: -0.035em; line-height: 0.98; }
 .card-title { font-weight: 650; }
 .card-facts { font-size: clamp(1.1rem, 4.8vw, 1.6rem); font-weight: 650; line-height: 1.25; }
 .card-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
@@ -219,12 +219,13 @@ h4 { font-size: 1.2rem; font-weight: 600; }
 .belt[data-belt='brown'] { --belt: #6b4226; }
 /* The white-edged red bar is the one worn by instructors */
 .belt[data-belt='black'] { --belt: #17191a; --bar: #b3141d; --bar-edge: #fff; }
-/* On the business card the belt runs edge to edge */
+/* On the business card the belt runs edge to edge, with lines to lift it off the dark theme's card */
 .card-belt {
   max-width: none;
   height: clamp(1.75rem, 9vw, 3.25rem);
   margin: 0 calc(-1 * clamp(1rem, 5vw, 2rem));
-  border: 0;
+  border-width: 1px 0;
+  border-color: light-dark(transparent, var(--control));
   border-radius: 0;
 }
 .belt-name { margin-right: 0.4rem; font-size: 1.2rem; font-weight: 600; line-height: 1.3; }
