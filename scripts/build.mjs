@@ -64,7 +64,7 @@ const card = `
       </div>
       <div class="face back" inert>
         <ul class="card-facts" role="list">${list(resume.card.back, (f) => `<li>${esc(f)}</li>`)}</ul>
-        <div class="card-belt" aria-hidden="true"></div>
+        <div class="belt card-belt" data-belt="black" aria-hidden="true"></div>
         <ul class="card-links" role="list">${list(resume.links, (l) => `<li><a href="${esc(l.url)}">${esc(l.label)}</a></li>`)}</ul>
       </div>
     </div>
