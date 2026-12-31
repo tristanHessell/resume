@@ -7,6 +7,9 @@ published to https://tristanhessell.github.io/resume/.
 
 Edit `src/resume.json`. Dates are `YYYY-MM`, and `"end": null` means the role is current.
 `highlights` (per role) and `skills` only appear on the page when they have entries.
+`more` (per role or sport) is a list like `highlights`, but for the web page only: it sits behind
+"More detail" and stays out of the PDF. The PDF must be one A4 page, so the build fails if it
+runs over; move entries from `highlights` to `more` to fix it.
 `logo` (per company or school) names a file in `src/logos/`; leave it out to show none.
 Square icons that read on both light and dark backgrounds work best.
 The business card's front uses the current role; `card.back` lists what goes on its back.

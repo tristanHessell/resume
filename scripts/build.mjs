@@ -30,13 +30,24 @@ const logo = (file) =>
 const gymLogo = (g) =>
   `<img class="logo wide" src="logos/${esc(g.logo)}" alt="${esc(g.name)}" width="790" height="298">`;
 
+const highlights = (items) =>
+  items?.length ? `<ul class="highlights">${list(items, (h) => `<li>${esc(h)}</li>`)}</ul>` : '';
+
+// Extra detail for the web page only: it expands on screen and is left out of the PDF.
+const more = (items, about) =>
+  items?.length ? `<details class="more">
+            <summary>More detail<span class="visually-hidden"> about ${esc(about)}</span></summary>
+            ${highlights(items)}
+          </details>` : '';
+
 const role = (r) => `
         <li class="entry">
           <h4>${esc(r.title)}</h4>
           <p class="when">${dates(r)}
             <span class="length"${r.end ? '' : ` data-since="${esc(r.start)}"`}>${duration(r.start, r.end)}</span>
           </p>
-          ${r.highlights?.length ? `<ul class="highlights">${list(r.highlights, (h) => `<li>${esc(h)}</li>`)}</ul>` : ''}
+          ${highlights(r.highlights)}
+          ${more(r.more, r.title)}
         </li>`;
 
 const job = (j) => `
@@ -91,7 +102,7 @@ const beltList = (items) => `<ol class="belts" role="list">${list(items, belt)}
 
 // The current belt (last in the list) always shows; the ones before it expand.
 const belts = (items) => `${beltList(items.slice(-1))}
-          ${items.length > 1 ? `<details class="earlier-belts">
+          ${items.length > 1 ? `<details class="more earlier-belts">
             <summary>Earlier belts</summary>
             ${beltList(items.slice(0, -1))}
           </details>` : ''}`;
@@ -103,7 +114,8 @@ const sport = (s) => `
           <h3>${esc(s.name)}</h3>
           ${s.about ? `<p>${esc(s.about)}</p>` : ''}
           ${s.belts?.length ? belts(s.belts) : ''}
-          ${s.highlights?.length ? `<ul class="highlights">${list(s.highlights, (h) => `<li>${esc(h)}</li>`)}</ul>` : ''}
+          ${highlights(s.highlights)}
+          ${more(s.more, s.name)}
         </div>
       </article>`;
 

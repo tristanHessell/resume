@@ -11,7 +11,11 @@ export async function renderFiles(dist, pdf) {
 
     // How long the current role has lasted would go stale in a saved file.
     await page.addStyleTag({ content: '@media print { [data-since] { display: none; } }' });
-    await page.pdf({ path: path(pdf), format: 'A4', preferCSSPageSize: true, tagged: true });
+    const file = await page.pdf({ path: path(pdf), format: 'A4', tagged: true });
+    const pages = file.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length;
+    if (pages !== 1) {
+      throw new Error(`The PDF must be one A4 page, but it has ${pages}. Move detail from "highlights" to "more" in src/resume.json.`);
+    }
 
     // The front of the business card, filling the frame.
     await page.evaluate(() => document.body.replaceChildren(document.querySelector('.face.front')));
