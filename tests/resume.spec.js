@@ -198,8 +198,8 @@ for (const width of [320, 1440]) {
 
       await toggle.click();
       await expect(earlier).toContainText([
-        /Brown belt\s*Training Grounds, Sydney, NSW/, /Purple belt\s*Legion 13, Perth, WA/,
-        /Blue belt\s*Legion 13, Perth, WA/, /White belt\s*Legion 13, Perth, WA/,
+        /Brown belt\s*To-do\s*Training Grounds, Sydney, NSW/, /Purple belt\s*To-do\s*Legion 13, Perth, WA/,
+        /Blue belt\s*To-do\s*Legion 13, Perth, WA/, /White belt\s*To-do\s*Legion 13, Perth, WA/,
       ]);
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);

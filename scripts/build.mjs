@@ -133,7 +133,7 @@ const belt = (b) => `
           <li>
             <span class="belt" data-belt="${esc(b.belt.toLowerCase())}" aria-hidden="true"></span>
             <span class="belt-name">${esc(b.belt)} belt</span>
-            ${b.date ? `<span class="when">${time(b.date)}</span>` : ''}
+            ${b.date ? `<span class="when">${/^\d/.test(b.date) ? time(b.date) : esc(b.date)}</span>` : ''}
             ${b.gym ? `<span class="gym">${esc(b.gym)}</span>` : ''}
           </li>`;
 
