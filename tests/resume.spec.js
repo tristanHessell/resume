@@ -65,7 +65,7 @@ for (const width of [320, 1440]) {
 
       await open.click();
       await expect(front).toBeInViewport();
-      await expect(card.getByText('Software Engineering Manager')).toBeVisible();
+      await expect(card.getByText('Lead AI Product Consultant')).toBeVisible();
       await expect(card.locator('.back')).toHaveJSProperty('inert', true);
       const heights = await card.locator('.face').evaluateAll((els) => els.map((el) => el.offsetHeight));
       expect(heights[0]).toBe(heights[1]);
