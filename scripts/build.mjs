@@ -54,9 +54,10 @@ const more = (items, about) =>
 const jobClass = (inPdf) => (inPdf ? 'job' : 'job web-only');
 
 // Roles are listed newest first, but a promotion reads oldest to newest.
-// Each role is its own span, so a narrow screen breaks the line at the arrow.
-const promotions = (roles) => roles.map((r) => r.title).reverse()
-  .map((title, i) => `<span class="role">${i ? '<span class="visually-hidden">promoted to </span><span aria-hidden="true">→</span> ' : ''}${esc(title)}</span>`)
+// Wide screens show one line; phones stack the titles, so the arrow stays with the
+// earlier one and turns to point down at the promotion.
+const promotions = (roles) => roles.map((r) => esc(r.title)).reverse()
+  .map((title, i, { length }) => `<span class="role">${title}${i < length - 1 ? '<span class="visually-hidden"> promoted to</span> <span class="arrow" aria-hidden="true">→</span>' : ''}</span>`)
   .join(' ');
 
 // One entry per company, covering the whole time there.

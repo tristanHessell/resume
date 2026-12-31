@@ -275,6 +275,24 @@ test('a promotion shows as one entry with the total time', async ({ page }) => {
   await expect(smokeball.locator('.when')).toContainText(/Jul 2016\D*Jul 2020\s*4 years 1 month/);
 });
 
+test('a promotion stacks on phones and stays on one line on wide screens and paper', async ({ page }) => {
+  await page.goto('./');
+  const roles = page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'Alteryx' }) }).locator('.role');
+  const boxes = () => Promise.all([roles.first().boundingBox(), roles.last().boundingBox()]);
+
+  await page.setViewportSize({ width: 390, height: 800 });
+  let [earlier, latest] = await boxes();
+  expect(latest.y).toBeGreaterThanOrEqual(earlier.y + earlier.height);
+  expect(latest.x).toBe(earlier.x);
+
+  await page.setViewportSize({ width: 1000, height: 800 });
+  for (const media of ['screen', 'print']) {
+    await page.emulateMedia({ media });
+    [earlier, latest] = await boxes();
+    expect(latest.y).toBe(earlier.y);
+  }
+});
+
 test('the current belt has its name level with it', async ({ page }) => {
   await page.goto('./');
   const current = page.locator('.current-belt');
