@@ -75,7 +75,7 @@ for (const width of [320, 1440]) {
       const open = page.getByRole('button', { name: 'View as business card' });
       const card = page.getByRole('dialog', { name: 'Business card' });
       const front = card.getByText('Tristan Hessell');
-      const back = card.getByRole('listitem').filter({ hasText: 'black belt' });
+      const back = card.getByRole('listitem').filter({ hasText: 'Brazilian jiu-jitsu coach' });
       const check = async () => {
         expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
         expect(await card.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0);
