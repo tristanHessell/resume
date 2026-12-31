@@ -8,13 +8,13 @@
 /* light-dark() follows color-scheme, so a theme is a single property switch. */
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#f5f8f7, #0f1615);
-  --text: light-dark(#13201c, #e7eeeb);
-  --muted: light-dark(#475850, #a9b9b2);
-  --accent: light-dark(#0b5d4a, #7fd6bb);
-  --rule: light-dark(#c3d0ca, #30403a);
-  --control: light-dark(#6a7c74, #7d9087);
-  --on-accent: light-dark(#ffffff, #0f1615);
+  --bg: light-dark(#f6f8fc, #0e1526);
+  --text: light-dark(#141b2b, #e8ecf5);
+  --muted: light-dark(#4a5469, #aab4ca);
+  --accent: light-dark(#1f47b8, #f2c14e);
+  --rule: light-dark(#c6cedf, #2e3a55);
+  --control: light-dark(#6c7890, #7f8cab);
+  --on-accent: light-dark(#ffffff, #0e1526);
 }
 :root[data-theme='light'] { color-scheme: light; }
 :root[data-theme='dark'] { color-scheme: dark; }
@@ -150,7 +150,7 @@ a.button { text-decoration: none; }
   backface-visibility: hidden;
 }
 .face :focus-visible { outline-color: currentColor; }
-.front { background: #0b5d4a; color: #fff; transform: rotateY(var(--turn, 0deg)); }
+.front { background: #1f47b8; color: #fff; transform: rotateY(var(--turn, 0deg)); }
 .back { border-color: #b9b5a8; background: #f7f5ef; color: #17191a; transform: rotateY(calc(var(--turn, 0deg) + 180deg)); }
 .card-name { font-size: clamp(2rem, 9vw, 3.5rem); font-weight: 750; letter-spacing: -0.035em; line-height: 0.98; }
 .card-title { font-weight: 650; }
