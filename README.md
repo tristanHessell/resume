@@ -24,6 +24,7 @@ The business card's front uses the current role; `card.back` lists what goes on 
 `sport` fills the section headed "The Important Stuff". Its `belts` takes entries like `{ "belt": "Purple", "gym": "Gym name", "date": "YYYY-MM" }` (white, blue,
 purple, brown or black, oldest first). The last one is always shown; the rest go in an expandable
 "Earlier belts" list. A year alone works too, and `null` leaves the date off. `gym` is optional.
+A sport's `role`, `start` and `end` work like a job's, and its belts show under the role.
 A sport's own `gym` (`{ "name": …, "logo": … }`) shows a wide logo beside it, on a dark tile.
 
 `url` is where the site is published; link previews need it. Each build also makes the

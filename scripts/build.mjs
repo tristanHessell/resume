@@ -118,34 +118,38 @@ const card = `
     </div>
   </dialog>`;
 
-const belt = (b) => `
+const belt = (b, since = '') => `
           <li>
             <span class="belt" data-belt="${esc(b.belt.toLowerCase())}" aria-hidden="true"></span>
             <span class="belt-name">${esc(b.belt)} belt</span>
+            ${b.date ? `<span class="when">${since}${time(b.date)}</span>` : ''}
             ${b.gym ? `<span class="gym">${esc(b.gym)}</span>` : ''}
-            ${b.date ? `<span class="when">${time(b.date)}</span>` : ''}
           </li>`;
 
-const beltList = (items) => `<ol class="belts" role="list">${list(items, belt)}
-          </ol>`;
-
 // The current belt (last in the list) always shows; the ones before it expand.
-const belts = (items) => `${beltList(items.slice(-1))}
+const belts = (items) => `<ol class="belts current-belt" role="list">${belt(items.at(-1), 'since ')}
+          </ol>
           ${items.length > 1 ? `<details class="more earlier-belts">
             <summary>Earlier belts</summary>
-            ${beltList(items.slice(0, -1))}
+            <ol class="belts" role="list">${list(items.slice(0, -1), (b) => belt(b))}
+            </ol>
           </details>` : ''}`;
 
+// Laid out like a job: the dates go under the logo, with the role beside them.
 const sport = (s) => `
       <article class="${jobClass(s.pdf ?? true)}">
         <div class="company">
           ${s.gym ? gymLogo(s.gym) : ''}
           <h3>${esc(s.name)}</h3>
           ${s.about ? `<p>${esc(s.about)}</p>` : ''}
+        </div>
+        ${s.role ? `<div class="entry">
+          <h4>${esc(s.role)}</h4>
+          <p class="when">${dates(s)}</p>
           ${s.belts?.length ? belts(s.belts) : ''}
           ${highlights(s.highlights)}
           ${more(s.more, s.name)}
-        </div>
+        </div>` : `${highlights(s.highlights)}${more(s.more, s.name)}`}
       </article>`;
 
 const html = `<!doctype html>

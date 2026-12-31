@@ -81,14 +81,16 @@
   "sport": [
     {
       "name": "Brazilian Jiu-Jitsu",
-      "about": "Coach since 2020.",
+      "role": "Coach",
+      "start": "2020",
+      "end": null,
       "gym": { "name": "Training Grounds", "logo": "training-grounds.png" },
       "belts": [
         { "belt": "White", "gym": "Legion 13, Perth, Western Australia", "date": null },
         { "belt": "Blue", "gym": "Legion 13, Perth, Western Australia", "date": null },
         { "belt": "Purple", "gym": "Legion 13, Perth, Western Australia", "date": null },
         { "belt": "Brown", "gym": "Training Grounds", "date": null },
-        { "belt": "Black", "gym": "Training Grounds", "date": null }
+        { "belt": "Black", "gym": "Training Grounds", "date": "2022" }
       ],
       "highlights": []
     },

@@ -175,7 +175,7 @@ h4 { font-size: 1.2rem; font-weight: 600; }
 .job + .job { border-top: 1px solid var(--rule); }
 .logo { display: block; width: 3rem; height: 3rem; margin-bottom: 0.6rem; object-fit: contain; }
 /* A metallic wordmark made for dark backgrounds, so it keeps a dark tile in both themes */
-.logo.wide { width: 11rem; height: auto; padding: 0.5rem; border-radius: 0.2rem; background: #17191a; }
+.logo.wide { width: 8rem; height: auto; padding: 0.5rem; border-radius: 0.2rem; background: #17191a; }
 .company p { margin-top: 0.3rem; color: var(--muted); }
 .entry { margin-top: 1.25rem; }
 .when { color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -187,6 +187,11 @@ h4 { font-size: 1.2rem; font-weight: 600; }
 /* Belts keep their real colours in both themes; the border keeps them visible */
 .belts { display: flex; flex-wrap: wrap; gap: 1.25rem 1.5rem; margin-top: 1.25rem; }
 .belts li { flex: 0 1 13rem; }
+/* The current belt has its name level with it, and its gym underneath */
+.current-belt { margin-top: 0.75rem; }
+.current-belt li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; flex: 1; }
+.current-belt .belt { width: 8rem; margin: 0; }
+.current-belt .gym { flex-basis: 100%; }
 .belt {
   --weave: rgb(255 255 255 / 0.11);
   --weave-lines: repeating-linear-gradient(transparent 0 4px, var(--weave) 4px 5px);
@@ -258,12 +263,9 @@ h4 { font-size: 1.2rem; font-weight: 600; }
   .belt { --weave-lines: none; }
   .logo:not(.wide) { width: 2.25rem; height: 2.25rem; }
   .entry { margin-top: 0.6rem; break-inside: avoid; }
-  /* The belt sits to the right of the sport's name */
-  .company:has(> .belts) { grid-template-columns: 13rem auto 1fr; grid-template-rows: auto auto 1fr; }
-  .company > .belts { grid-area: 1 / 3 / span 2; margin-top: 0; }
-  .belts li { display: grid; grid-template-columns: 9rem auto; column-gap: 0.75rem; align-items: center; flex: none; }
-  .belt { height: 1.4rem; margin: 0; }
-  .gym { grid-column: 2; }
+  .current-belt { margin-top: 0.4rem; }
+  .belt { height: 1.4rem; }
+  .gym { display: none; }
   h2, .company:not(:last-child) { break-after: avoid; }
   /* The links sit beside the name rather than on a line of their own */
   header { display: grid; grid-template-columns: 1fr auto; }

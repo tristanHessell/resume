@@ -257,6 +257,21 @@ test('a promotion shows as one entry with the total time', async ({ page }) => {
   await expect(smokeball.locator('.when')).toContainText(/Jul 2016\D*Jul 2020\s*4 years 1 month/);
 });
 
+test('the current belt has its name level with it', async ({ page }) => {
+  await page.goto('./');
+  const current = page.locator('.current-belt');
+  await expect(current).toContainText(/Black belt\s*since 2022\s*Training Grounds/);
+  const middle = async (part) => {
+    const { y, height } = await current.locator(part).boundingBox();
+    return y + height / 2;
+  };
+  for (const media of ['screen', 'print']) {
+    await page.emulateMedia({ media });
+    expect(Math.abs(await middle('.belt') - await middle('.belt-name'))).toBeLessThanOrEqual(1);
+  }
+  await expect(current.getByText('Training Grounds')).toBeHidden();
+});
+
 test('paper gets a selection', async ({ page }) => {
   await page.goto('./');
   const tableTennis = page.getByRole('heading', { name: 'Table tennis' });
