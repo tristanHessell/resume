@@ -21,6 +21,7 @@
     },
     {
       "company": "Hyper Anna",
+      "logo": "hyper-anna.svg",
       "about": "Sydney analytics startup, acquired by Alteryx in October 2021.",
       "roles": [
         { "title": "Senior Software Engineer", "start": "2020-07", "end": "2021-10", "highlights": [] }
