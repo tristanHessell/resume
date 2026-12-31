@@ -29,7 +29,7 @@ const showSide = (side) => {
   dialog.dataset.side = side;
   front.inert = side === 'back';
   back.inert = side === 'front';
-  flip.textContent = side === 'front' ? 'Show back' : 'Show front';
+  flip.ariaPressed = String(side === 'back');
 };
 
 flip.addEventListener('click', () => showSide(dialog.dataset.side === 'front' ? 'back' : 'front'));

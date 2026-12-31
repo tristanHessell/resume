@@ -60,7 +60,7 @@ const card = `
       </div>
     </div>
     <div class="card-controls">
-      <button type="button" class="button" data-flip>Show back</button>
+      <button type="button" class="button" data-flip aria-pressed="false">Flip</button>
       <button type="button" class="button" data-close>Close</button>
     </div>
   </dialog>`;

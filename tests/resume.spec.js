@@ -77,7 +77,7 @@ for (const width of [320, 1440]) {
       await expect(card.locator('.back')).toHaveJSProperty('inert', false);
       await expect(card.getByRole('link', { name: 'LinkedIn' })).toBeVisible();
       await card.getByRole('link', { name: 'LinkedIn' }).click({ trial: true });
-      await expect(card.getByRole('button', { name: 'Show front' })).toBeFocused();
+      await expect(card.getByRole('button', { name: 'Flip', pressed: true })).toBeFocused();
       await check();
 
       await page.keyboard.press('Escape');
@@ -85,7 +85,7 @@ for (const width of [320, 1440]) {
       await expect(open).toBeFocused();
 
       await open.click();
-      await expect(card.getByRole('button', { name: 'Show back' })).toBeVisible();
+      await expect(card.getByRole('button', { name: 'Flip', pressed: false })).toBeVisible();
       await card.getByRole('button', { name: 'Close' }).click();
       await expect(card).toBeHidden();
     });
