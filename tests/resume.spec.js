@@ -235,6 +235,20 @@ test('the PDF downloads', async ({ page }) => {
   expect((await readFile(await download.path())).subarray(0, 5).toString()).toBe('%PDF-');
 });
 
+test('profile links are icons on screen and show their address on paper', async ({ page }) => {
+  await page.goto('./');
+  for (const [name, address] of [['LinkedIn', 'linkedin.com/in/tristan-hessell'], ['GitHub', 'github.com/tristanhessell']]) {
+    const link = page.getByRole('banner').getByRole('link', { name, exact: true });
+    await expect(link).toHaveAttribute('href', new RegExp(address));
+    const { width, height } = await link.boundingBox();
+    expect(Math.min(width, height)).toBeGreaterThanOrEqual(44);
+    await expect(page.getByText(address)).toBeHidden();
+  }
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.getByText('linkedin.com/in/tristan-hessell')).toBeVisible();
+  await expect(page.getByText('github.com/tristanhessell')).toBeVisible();
+});
+
 test('durations', () => {
   // As shown on LinkedIn
   expect(duration('2019-01', '2020-07')).toBe('1 year 7 months');

@@ -73,6 +73,13 @@ const earlierJobs = (jobs) => {
       </details>`;
 };
 
+// Inlined so the icons take the text colour in each theme.
+const icons = Object.fromEntries(await Promise.all(resume.links.map(async ({ icon }) =>
+  [icon, (await readFile(new URL(`src/icons/${icon}`, root), 'utf8')).trim()])));
+
+// An icon on screen. Paper can't be clicked, so print adds the address.
+const link = (l) => `<li><a href="${esc(l.url)}" title="${esc(l.label)}">${icons[l.icon]}<span class="visually-hidden">${esc(l.label)}</span><span class="address">${esc(l.url.replace(/^https:\/\/(www\.)?|\/$/g, ''))}</span></a></li>`;
+
 const pdf = `${resume.name.toLowerCase().replaceAll(' ', '-')}-resume.pdf`;
 const pageTitle = `${resume.name} – ${resume.headline}`;
 
@@ -172,12 +179,12 @@ const html = `<!doctype html>
     <h1>${esc(resume.name)}</h1>
     <p class="headline">${esc(resume.headline)}, ${esc(resume.location)}</p>
     <p class="summary">${esc(resume.summary)}</p>
-    <ul class="links" role="list">
-      ${list(resume.links, (l) => `<li><a href="${esc(l.url)}">${esc(l.label)}</a></li>`)}
-    </ul>
     <div class="actions">
       <a class="button" href="${esc(pdf)}" download>Download PDF</a>
       <button type="button" class="button card-open" aria-haspopup="dialog" hidden>View as business card</button>
+      <ul class="links" role="list">
+        ${list(resume.links, link)}
+      </ul>
     </div>
   </header>
   <main id="main" tabindex="-1">

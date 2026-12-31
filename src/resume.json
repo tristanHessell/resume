@@ -5,8 +5,8 @@
   "location": "Sydney, Australia",
   "summary": "AI product consultant with a background in engineering management and building legal and analytics software.",
   "links": [
-    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/tristan-hessell/" },
-    { "label": "GitHub", "url": "https://github.com/tristanhessell" }
+    { "label": "LinkedIn", "icon": "linkedin.svg", "url": "https://www.linkedin.com/in/tristan-hessell/" },
+    { "label": "GitHub", "icon": "github.svg", "url": "https://github.com/tristanhessell" }
   ],
   "card": {
     "back": ["Brazilian jiu-jitsu black belt", "Brazilian jiu-jitsu coach"]
