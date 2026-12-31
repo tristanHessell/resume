@@ -129,20 +129,20 @@ const card = `
     </div>
   </dialog>`;
 
-const belt = (b, since = '') => `
+const belt = (b) => `
           <li>
             <span class="belt" data-belt="${esc(b.belt.toLowerCase())}" aria-hidden="true"></span>
             <span class="belt-name">${esc(b.belt)} belt</span>
-            ${b.date ? `<span class="when">${since}${time(b.date)}</span>` : ''}
+            ${b.date ? `<span class="when">${time(b.date)}</span>` : ''}
             ${b.gym ? `<span class="gym">${esc(b.gym)}</span>` : ''}
           </li>`;
 
 // The current belt (first in the list) always shows; the earlier ones expand.
-const belts = (items) => `<ol class="belts current-belt" role="list">${belt(items[0], 'since ')}
+const belts = (items) => `<ol class="belts current-belt" role="list">${belt(items[0])}
           </ol>
           ${items.length > 1 ? `<details class="more earlier-belts">
             <summary>Earlier belts</summary>
-            <ol class="belts" role="list">${list(items.slice(1), (b) => belt(b))}
+            <ol class="belts" role="list">${list(items.slice(1), belt)}
             </ol>
           </details>` : ''}`;
 
