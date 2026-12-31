@@ -8,6 +8,9 @@ published to https://tristanhessell.github.io/resume/.
 Edit `src/resume.json`. Dates are `YYYY-MM`, and `"end": null` means the role is current.
 `highlights` (per role) and `skills` only appear on the page when they have entries.
 
+In `sport`, `belts` takes entries like `{ "belt": "Purple", "date": "YYYY-MM" }` (white, blue,
+purple, brown or black, oldest first). A year alone works too, and `null` leaves the date off.
+
 ## Development
 
 ```sh

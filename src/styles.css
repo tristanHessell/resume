@@ -119,6 +119,26 @@ h4 { font-size: 1.2rem; font-weight: 600; }
 .highlights li + li { margin-top: 0.35rem; }
 .skills { display: flex; flex-wrap: wrap; gap: 0.3rem 1.5rem; margin-top: 1.25rem; }
 
+/* Belts keep their real colours in both themes; the border keeps them visible */
+.belts { display: flex; flex-wrap: wrap; gap: 1.25rem 1.5rem; margin-top: 1.25rem; }
+.belts li { flex: 0 1 13rem; }
+.belt {
+  --tip: #111;
+  display: block;
+  height: 1.75rem;
+  margin-bottom: 0.4rem;
+  border: 1px solid var(--control);
+  border-radius: 0.2rem;
+  background: linear-gradient(to right, transparent 68%, var(--tip) 68% 90%, transparent 90%) var(--belt);
+  print-color-adjust: exact;
+}
+.belt[data-belt='white'] { --belt: #fff; }
+.belt[data-belt='blue'] { --belt: #1f57b5; }
+.belt[data-belt='purple'] { --belt: #6b3aa0; }
+.belt[data-belt='brown'] { --belt: #6b4226; }
+.belt[data-belt='black'] { --belt: #111; --tip: #c1272d; }
+.belt-name { display: block; font-size: 1.2rem; font-weight: 600; line-height: 1.3; }
+
 @media (min-width: 44rem) {
   .company, .entry { display: grid; grid-template-columns: 13rem 1fr; column-gap: 2rem; }
   .company > *, .entry > * { grid-column: 2; }

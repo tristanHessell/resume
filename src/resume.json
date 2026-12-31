@@ -31,6 +31,20 @@
       ]
     }
   ],
+  "sport": [
+    {
+      "name": "Brazilian Jiu-Jitsu",
+      "belts": [
+        { "belt": "Black", "date": null }
+      ],
+      "highlights": []
+    },
+    {
+      "name": "Table tennis",
+      "about": "Winner of workplace table tennis competitions.",
+      "highlights": []
+    }
+  ],
   "education": [
     {
       "institution": "Curtin University",
