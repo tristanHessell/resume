@@ -39,6 +39,10 @@
       "name": "Brazilian Jiu-Jitsu",
       "about": "Coach since 2020.",
       "belts": [
+        { "belt": "White", "date": null },
+        { "belt": "Blue", "date": null },
+        { "belt": "Purple", "date": null },
+        { "belt": "Brown", "date": null },
         { "belt": "Black", "date": null }
       ],
       "highlights": []

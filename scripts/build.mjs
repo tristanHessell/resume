@@ -72,13 +72,22 @@ const belt = (b) => `
             ${b.date ? `<span class="when">${time(b.date)}</span>` : ''}
           </li>`;
 
+const beltList = (items) => `<ol class="belts" role="list">${list(items, belt)}
+          </ol>`;
+
+// The current belt (last in the list) always shows; the ones before it expand.
+const belts = (items) => `${beltList(items.slice(-1))}
+          ${items.length > 1 ? `<details class="earlier-belts">
+            <summary>Earlier belts</summary>
+            ${beltList(items.slice(0, -1))}
+          </details>` : ''}`;
+
 const sport = (s) => `
       <article class="job">
         <div class="company">
           <h3>${esc(s.name)}</h3>
           ${s.about ? `<p>${esc(s.about)}</p>` : ''}
-          ${s.belts?.length ? `<ol class="belts" role="list">${list(s.belts, belt)}
-          </ol>` : ''}
+          ${s.belts?.length ? belts(s.belts) : ''}
           ${s.highlights?.length ? `<ul class="highlights">${list(s.highlights, (h) => `<li>${esc(h)}</li>`)}</ul>` : ''}
         </div>
       </article>`;
