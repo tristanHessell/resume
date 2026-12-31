@@ -182,6 +182,7 @@ h4 { font-size: 1.2rem; font-weight: 600; }
 .belts li { flex: 0 1 13rem; }
 .belt {
   --weave: rgb(255 255 255 / 0.11);
+  --weave-lines: repeating-linear-gradient(transparent 0 4px, var(--weave) 4px 5px);
   --bar: #17191a;
   --bar-edge: var(--bar);
   display: block;
@@ -191,7 +192,7 @@ h4 { font-size: 1.2rem; font-weight: 600; }
   border-radius: 0.2rem;
   background:
     linear-gradient(90deg, var(--bar-edge) 6%, var(--bar) 6% 94%, var(--bar-edge) 94%) right 12% center / 24% 100% no-repeat,
-    repeating-linear-gradient(transparent 0 4px, var(--weave) 4px 5px),
+    var(--weave-lines),
     var(--belt);
   print-color-adjust: exact;
 }
@@ -245,6 +246,8 @@ h4 { font-size: 1.2rem; font-weight: 600; }
   section { margin-top: 1rem; }
   .job { padding-block: 0.6rem; }
   .logo { print-color-adjust: exact; }
+  /* Some PDF viewers (PDF.js) draw see-through gradients in the wrong colour, turning the black belt pink */
+  .belt { --weave-lines: none; }
   .logo:not(.wide) { width: 2.25rem; height: 2.25rem; }
   .entry { margin-top: 0.6rem; break-inside: avoid; }
   .belts { margin-top: 0.6rem; }
