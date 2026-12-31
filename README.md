@@ -8,7 +8,7 @@ published to https://tristanhessell.github.io/resume/.
 Edit `src/resume.json`. Dates are `YYYY-MM`, and `"end": null` means the role is current.
 `highlights` (per role) and `skills` only appear on the page when they have entries.
 A company's `roles` go newest first. They show as one entry covering the whole time there, with an
-arrow for each promotion, so give a job that wasn't a promotion its own company entry.
+arrow for each promotion (stacked on phones), so give a job that wasn't a promotion its own company entry.
 `more` (per role or sport) is a list like `highlights`, but for the web page only: it sits behind
 "More detail" and stays out of the PDF. The PDF must be one A4 page, so the build fails if it
 runs over; move entries from `highlights` to `more` to fix it.

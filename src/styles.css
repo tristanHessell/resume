@@ -169,7 +169,13 @@ section { margin-top: clamp(2.5rem, 7vw, 4.5rem); }
 h2 { padding-bottom: 0.6rem; border-bottom: 3px solid var(--accent); font-size: 1.75rem; }
 h3 { font-size: 1.5rem; }
 h4 { font-size: 1.2rem; font-weight: 600; }
-.role { display: inline-block; }
+.role, .arrow { display: inline-block; }
+/* On phones a promotion stacks: a quiet earlier title above the newest one, which gets the full width */
+@media screen and (width < 44rem) {
+  .role { display: block; }
+  .role:not(:last-child) { margin-bottom: 0.25rem; color: var(--muted); font-size: 1rem; font-weight: 400; }
+  .arrow { color: var(--accent); transform: rotate(90deg); }
+}
 
 .job { padding-block: 1.75rem; }
 .job + .job { border-top: 1px solid var(--rule); }
