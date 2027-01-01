@@ -5,6 +5,15 @@
   font-display: swap;
 }
 
+/* Registered as colours so they can fade when the theme changes (see the motion styles below) */
+@property --bg { syntax: '<color>'; inherits: true; initial-value: #f6f8fc; }
+@property --text { syntax: '<color>'; inherits: true; initial-value: #141b2b; }
+@property --muted { syntax: '<color>'; inherits: true; initial-value: #4a5469; }
+@property --accent { syntax: '<color>'; inherits: true; initial-value: #1f47b8; }
+@property --rule { syntax: '<color>'; inherits: true; initial-value: #c6cedf; }
+@property --control { syntax: '<color>'; inherits: true; initial-value: #6c7890; }
+@property --on-accent { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
+
 /* light-dark() follows color-scheme, so a theme is a single property switch. */
 :root {
   color-scheme: light dark;
@@ -271,8 +280,17 @@ footer { margin-top: clamp(2.5rem, 7vw, 4.5rem); color: var(--muted); font-size:
   .job:has(.logo.wide) .entry > .when { grid-area: 3 / 1; margin-top: 0.75rem; }
 }
 
+/* Screen only, so a page printed from the dark theme isn't caught mid-fade */
+@media screen and (prefers-reduced-motion: no-preference) {
+  :root {
+    transition: 0.5s ease-in-out;
+    transition-property: --bg, --text, --muted, --accent, --rule, --control, --on-accent;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  a, .track svg { transition: color 0.15s, background-color 0.15s; }
+  /* Only while hovered: a colour transition here would otherwise lag behind the theme fade */
+  a:hover { transition: color 0.15s; }
   .track::before { transition: transform 0.15s; }
   .face { transition: transform 0.6s ease-in-out; }
 }

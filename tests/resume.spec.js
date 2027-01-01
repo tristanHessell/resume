@@ -53,6 +53,32 @@ test('theme follows the system until changed, and again once switched back', asy
   expect(await background(page)).not.toBe(dark);
 });
 
+test('theme colours fade together, but not when printing', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'no-preference' });
+  await page.goto('./');
+  const light = await background(page);
+  // Pausing partway makes the in-between colours safe to read.
+  const midway = await page.evaluate(() => {
+    document.querySelector('.theme input').click();
+    const fades = document.getAnimations().filter(({ transitionProperty }) => transitionProperty?.startsWith('--'));
+    for (const fade of fades) {
+      fade.pause();
+      fade.currentTime = 250;
+    }
+    const style = (selector) => getComputedStyle(document.querySelector(selector));
+    const colours = { background: style('body').backgroundColor, link: style('.links a').color, accent: style('.headline').color };
+    for (const fade of fades) fade.finish();
+    return colours;
+  });
+  const dark = await background(page);
+  expect(dark).not.toBe(light);
+  expect([light, dark]).not.toContain(midway.background);
+  expect(midway.link).toBe(midway.accent);
+
+  await page.emulateMedia({ media: 'print' });
+  expect(await background(page)).toBe('rgb(255, 255, 255)');
+});
+
 test('keyboard: skip link comes first, space changes the theme', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('./');
