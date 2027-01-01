@@ -309,7 +309,7 @@ test('the PDF downloads', async ({ page }) => {
 
 test('profile links are icons on screen and show their address on paper', async ({ page }) => {
   await page.goto('./');
-  for (const [name, address] of [['LinkedIn', 'linkedin.com/in/tristan-hessell'], ['GitHub', 'github.com/tristanhessell']]) {
+  for (const [name, address] of [['LinkedIn', 'linkedin.com/in/tristan-hessell'], ['GitHub', 'github.com/tristanhessell'], ['Website', 'tristanhessell.github.io']]) {
     const link = page.getByRole('banner').getByRole('link', { name, exact: true });
     await expect(link).toHaveAttribute('href', new RegExp(address));
     const { width, height } = await link.boundingBox();

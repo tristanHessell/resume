@@ -7,7 +7,8 @@
   "summary": "AI product consultant with a background in engineering management and building legal and analytics software.",
   "links": [
     { "label": "LinkedIn", "icon": "linkedin.svg", "url": "https://www.linkedin.com/in/tristan-hessell/" },
-    { "label": "GitHub", "icon": "github.svg", "url": "https://github.com/tristanhessell" }
+    { "label": "GitHub", "icon": "github.svg", "url": "https://github.com/tristanhessell" },
+    { "label": "Website", "icon": "website.svg", "url": "https://tristanhessell.github.io/" }
   ],
   "card": {
     "back": ["Brazilian jiu-jitsu coach"]
