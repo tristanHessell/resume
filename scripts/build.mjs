@@ -167,6 +167,13 @@ const sport = (s) => `
         </div>` : `${highlights(s.highlights)}${more(s.more, s.name)}`}
       </article>`;
 
+// Every change is published by a build, so the build time is the last update.
+const now = new Date();
+const updated = new Intl.DateTimeFormat('en-AU', {
+  day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit',
+  timeZone: 'Australia/Sydney', timeZoneName: 'short',
+}).format(now);
+
 const html = `<!doctype html>
 <html lang="en-AU">
 <head>
@@ -241,7 +248,10 @@ const html = `<!doctype html>
         </div>
       </article>`)}
     </section>
-  </main>${card}
+  </main>
+  <footer>
+    <p>Last updated <time datetime="${now.toISOString()}">${esc(updated)}</time></p>
+  </footer>${card}
 </body>
 </html>
 `;

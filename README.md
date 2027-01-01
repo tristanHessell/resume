@@ -33,6 +33,8 @@ A sport's own `gym` (`{ "name": …, "logo": … }`) shows a wide logo beside it
 "Download PDF" file from the print styles, and `preview.png` (the image shown when the link is
 shared) from the front of the business card.
 
+The "Last updated" time at the bottom of the page and PDF is when the site was built, in Sydney time.
+
 ## Development
 
 ```sh

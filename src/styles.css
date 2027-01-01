@@ -206,6 +206,8 @@ h4 { font-size: 1.2rem; font-weight: 600; }
 .highlights li + li { margin-top: 0.35rem; }
 .skills { display: flex; flex-wrap: wrap; gap: 0.3rem 1.5rem; margin-top: 1.25rem; }
 
+footer { margin-top: clamp(2.5rem, 7vw, 4.5rem); color: var(--muted); font-size: 1rem; }
+
 /* Belts keep their real colours in both themes; the border keeps them visible */
 .belts { display: flex; flex-wrap: wrap; gap: 1.25rem 1.5rem; margin-top: 1.25rem; }
 .belts li { flex: 0 1 16rem; }
@@ -289,7 +291,7 @@ h4 { font-size: 1.2rem; font-weight: 600; }
   .theme, .skip, .button, .card-dialog, .web-only, .more { display: none; }
   .print-only { display: inline; }
   h1 { margin-top: 0; font-size: 28pt; }
-  section { margin-top: 1rem; }
+  section, footer { margin-top: 1rem; }
   .job { padding-block: 0.6rem; }
   .logo { print-color-adjust: exact; }
   /* Some PDF viewers (PDF.js) draw see-through gradients in the wrong colour, turning the black belt pink */

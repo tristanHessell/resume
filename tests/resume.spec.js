@@ -373,6 +373,16 @@ test('every belt is the same size, with its date beside its name', async ({ page
   await expect(current.getByText('Training Grounds')).toBeHidden();
 });
 
+test('the last updated time shows on the page and on paper', async ({ page }) => {
+  await page.goto('./');
+  const updated = page.getByRole('contentinfo').getByText(/^Last updated \d{1,2} \w+ \d{4}.*\d:\d\d/);
+  await expect(updated).toBeVisible();
+  const built = Date.parse(await updated.locator('time').getAttribute('datetime'));
+  expect(Math.abs(Date.now() - built)).toBeLessThan(60 * 60 * 1000);
+  await page.emulateMedia({ media: 'print' });
+  await expect(updated).toBeVisible();
+});
+
 test('paper gets a selection', async ({ page }) => {
   await page.goto('./');
   const tableTennis = page.getByRole('heading', { name: 'Table tennis' });
