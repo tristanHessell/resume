@@ -39,6 +39,11 @@ const logo = (file) =>
 const gymLogo = (g) =>
   `<img class="logo wide" src="logos/${esc(g.logo)}" alt="${esc(g.name)}" width="790" height="298">`;
 
+// Web only. Holds its place at the top until there is a photo to show.
+const photo = resume.photo
+  ? `<img class="photo web-only" src="${esc(resume.photo)}" alt="${esc(resume.name)}" width="192" height="192">`
+  : '<p class="photo web-only">Photo to-do</p>';
+
 const highlights = (items) =>
   items?.length ? `<ul class="highlights">${list(items, (h) => `<li>${esc(h)}</li>`)}</ul>` : '';
 
@@ -200,6 +205,7 @@ const html = `<!doctype html>
       <input type="checkbox" role="switch" aria-label="Dark theme">
       <span class="track">${icons['sun.svg']}${icons['moon.svg']}</span>
     </label>
+    ${photo}
     <h1>${esc(resume.name)}</h1>
     <p class="headline">${esc(resume.headline)}, ${esc(resume.location)}</p>
     <p class="summary">${esc(resume.summary)}</p>
@@ -246,6 +252,7 @@ await writeFile(new URL('index.html', dist), html);
 await writeFile(new URL('styles.css', dist), styles);
 await writeFile(new URL('main.js', dist), script);
 await cp(new URL('src/favicon.svg', root), new URL('favicon.svg', dist));
+if (resume.photo) await cp(new URL(`src/${resume.photo}`, root), new URL(resume.photo, dist));
 await cp(new URL('src/logos/', root), new URL('logos/', dist), { recursive: true });
 const font = new URL('node_modules/@fontsource-variable/atkinson-hyperlegible-next/', root);
 await cp(new URL('files/atkinson-hyperlegible-next-latin-wght-normal.woff2', font), new URL('font.woff2', dist));

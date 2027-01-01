@@ -247,6 +247,22 @@ test.describe('without JavaScript', () => {
   });
 });
 
+test('the photo spot is at the top of the page and stays off paper', async ({ page }) => {
+  await page.goto('./');
+  const photo = page.getByRole('banner').locator('.photo');
+  const name = page.getByRole('heading', { level: 1 });
+  for (const width of [320, 704, 800, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    const spot = await photo.boundingBox();
+    const heading = await name.boundingBox();
+    expect(spot.width).toBeCloseTo(spot.height, 0);
+    if (width < 800) expect(spot.y + spot.height).toBeLessThanOrEqual(heading.y);
+    else expect(spot.x).toBeGreaterThanOrEqual(heading.x + heading.width);
+  }
+  await page.emulateMedia({ media: 'print' });
+  await expect(photo).toBeHidden();
+});
+
 test('every logo loads', async ({ page }) => {
   await page.goto('./');
   const widths = await page.locator('.logo').evaluateAll((imgs) =>

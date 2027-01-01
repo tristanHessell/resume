@@ -17,6 +17,8 @@ the web page and stay out of the PDF. Every role in it needs an `end`.
 `"pdf": false` keeps any other job or sport out of the PDF.
 Each of the `links` has an `icon`, which names a file in `src/icons/`. Use `fill="currentColor"` so it
 suits both themes. The PDF prints the address beside it.
+`photo` names a square image in `src/`, such as `"photo.jpg"`, shown at the top of the web page but not
+in the PDF. While it is `null`, a "Photo to-do" placeholder holds the spot.
 `logo` (per company or school) names a file in `src/logos/`; leave it out to show none.
 Square icons that read on both light and dark backgrounds work best.
 The business card's front uses the current role; `card.back` lists what goes on its back.
