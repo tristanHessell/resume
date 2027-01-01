@@ -309,16 +309,20 @@ test('the PDF downloads', async ({ page }) => {
 
 test('profile links are icons on screen and show their address on paper', async ({ page }) => {
   await page.goto('./');
-  for (const [name, address] of [['LinkedIn', 'linkedin.com/in/tristan-hessell'], ['GitHub', 'github.com/tristanhessell'], ['Website', 'tristanhessell.github.io']]) {
+  const links = [
+    ['LinkedIn', 'https://www.linkedin.com/in/tristan-hessell/', 'linkedin.com/in/tristan-hessell'],
+    ['GitHub', 'https://github.com/tristanhessell', 'github.com/tristanhessell'],
+    ['Website', 'https://tristanhessell.github.io/', 'tristanhessell.github.io'],
+  ];
+  for (const [name, url, address] of links) {
     const link = page.getByRole('banner').getByRole('link', { name, exact: true });
-    await expect(link).toHaveAttribute('href', new RegExp(address));
+    await expect(link).toHaveAttribute('href', url);
     const { width, height } = await link.boundingBox();
     expect(Math.min(width, height)).toBeGreaterThanOrEqual(44);
     await expect(page.getByText(address)).toBeHidden();
   }
   await page.emulateMedia({ media: 'print' });
-  await expect(page.getByText('linkedin.com/in/tristan-hessell')).toBeVisible();
-  await expect(page.getByText('github.com/tristanhessell')).toBeVisible();
+  for (const [, , address] of links) await expect(page.getByText(address)).toBeVisible();
 });
 
 test('a promotion shows as one entry with the total time', async ({ page }) => {
