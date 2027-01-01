@@ -17,6 +17,7 @@ the web page and stay out of the PDF. Every role in it needs an `end`.
 `"pdf": false` keeps any other job or sport out of the PDF.
 Each of the `links` has an `icon`, which names a file in `src/icons/`. Use `fill="currentColor"` so it
 suits both themes. The PDF prints the address beside it.
+A `mailto:` link works too.
 `photo` names a square image in `src/`, such as `"photo.jpg"`, shown at the top of the web page but not
 in the PDF. While it is `null`, a "Photo to-do" placeholder holds the spot.
 `logo` (per company or school) names a file in `src/logos/`; leave it out to show none.
@@ -32,6 +33,9 @@ A sport's own `gym` (`{ "name": …, "logo": … }`) shows a wide logo beside it
 `url` is where the site is published; link previews need it. Each build also makes the
 "Download PDF" file from the print styles, and `preview.png` (the image shown when the link is
 shared) from the front of the business card.
+
+Each build also adds structured data (schema.org JSON-LD) for search engines and AI tools, made from
+`src/resume.json`. It leaves out the email address, to give spam bots one less place to find it.
 
 The "Last updated" time at the bottom of the page and PDF is when the site was built, in Sydney time.
 

@@ -103,13 +103,34 @@ const icons = Object.fromEntries(await Promise.all(['sun.svg', 'moon.svg', ...re
   [icon, (await readFile(new URL(`src/icons/${icon}`, root), 'utf8')).trim()])));
 
 // An icon on screen. Paper can't be clicked, so print adds the address.
-const link = (l) => `<li><a href="${esc(l.url)}" title="${esc(l.label)}">${icons[l.icon]}<span class="visually-hidden">${esc(l.label)}</span><span class="address">${esc(l.url.replace(/^https:\/\/(www\.)?|\/$/g, ''))}</span></a></li>`;
+const link = (l) => `<li><a href="${esc(l.url)}" title="${esc(l.label)}">${icons[l.icon]}<span class="visually-hidden">${esc(l.label)}</span><span class="address">${esc(l.url.replace(/^(mailto:|https:\/\/(www\.)?)|\/$/g, ''))}</span></a></li>`;
 
 const pdf = `${resume.name.toLowerCase().replaceAll(' ', '-')}-resume.pdf`;
 const pageTitle = `${resume.name} – ${resume.headline}`;
 
 const currentJob = resume.experience.find((j) => j.roles.some((r) => !r.end));
 const currentRole = currentJob?.roles.find((r) => !r.end);
+
+// Tells search engines and AI tools who the page is about. The email address is left out
+// because spam bots read this too, and it is already on the page for people.
+const structuredData = (modified) => JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: resume.url,
+  dateModified: modified,
+  mainEntity: {
+    '@type': 'Person',
+    name: resume.name,
+    url: resume.url,
+    jobTitle: currentRole?.title ?? resume.headline,
+    description: resume.summary,
+    homeLocation: { '@type': 'Place', name: resume.location },
+    worksFor: currentJob && { '@type': 'Organization', name: currentJob.company },
+    alumniOf: resume.education.map((e) => ({ '@type': 'CollegeOrUniversity', name: e.institution })),
+    knowsAbout: resume.skills?.length ? resume.skills : undefined,
+    sameAs: resume.links.map((l) => l.url).filter((url) => url.startsWith('https:')),
+  },
+}).replaceAll('<', '\\u003c');
 
 const card = `
   <dialog class="card-dialog" id="card" aria-label="Business card" closedby="any">
@@ -194,6 +215,7 @@ const html = `<!doctype html>
   <meta property="og:image:alt" content="${esc(`Business card for ${pageTitle}`)}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="color-scheme" content="light dark">
+  <script type="application/ld+json">${structuredData(now.toISOString())}</script>
   <script>
     // Runs before first paint so a saved theme never flashes the wrong colours.
     try {
