@@ -1,8 +1,6 @@
-// Shared by the build and the browser, so the length of a current role stays
-// right even when the site has not been rebuilt for a while.
-export function duration(start, end, now = new Date()) {
+// How long a finished role lasted. Current roles show no length, as it would go stale.
+export function duration(start, end) {
   const months = (value) => {
-    if (!value) return now.getFullYear() * 12 + now.getMonth();
     const [year, month] = value.split('-').map(Number);
     return year * 12 + month - 1;
   };

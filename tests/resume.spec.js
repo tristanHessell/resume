@@ -198,8 +198,8 @@ for (const width of [320, 1440]) {
 
       await toggle.click();
       await expect(earlier).toContainText([
-        /Brown belt\s*Training Grounds, Sydney, NSW/, /Purple belt\s*Legion 13, Perth, WA/,
-        /Blue belt\s*Legion 13, Perth, WA/, /White belt\s*Legion 13, Perth, WA/,
+        /Brown belt\s*To-do\s*Training Grounds, Sydney, NSW/, /Purple belt\s*To-do\s*Legion 13, Perth, WA/,
+        /Blue belt\s*To-do\s*Legion 13, Perth, WA/, /White belt\s*To-do\s*Legion 13, Perth, WA/,
       ]);
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
@@ -245,6 +245,22 @@ test.describe('without JavaScript', () => {
     await expect(page.locator('.theme')).toBeHidden();
     await expect(page.getByText('View as business card')).toBeHidden();
   });
+});
+
+test('the photo spot is at the top of the page and stays off paper', async ({ page }) => {
+  await page.goto('./');
+  const photo = page.getByRole('banner').locator('.photo');
+  const name = page.getByRole('heading', { level: 1 });
+  for (const width of [320, 704, 800, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    const spot = await photo.boundingBox();
+    const heading = await name.boundingBox();
+    expect(spot.width).toBeCloseTo(spot.height, 0);
+    if (width < 800) expect(spot.y + spot.height).toBeLessThanOrEqual(heading.y);
+    else expect(spot.x).toBeGreaterThanOrEqual(heading.x + heading.width);
+  }
+  await page.emulateMedia({ media: 'print' });
+  await expect(photo).toBeHidden();
 });
 
 test('every logo loads', async ({ page }) => {
@@ -313,6 +329,13 @@ test('a promotion shows as one entry with the total time', async ({ page }) => {
   await expect(smokeball.locator('.when')).toContainText(/Jul 2016\D*Jul 2020\s*4 years 1 month/);
 });
 
+test('the current job shows no length', async ({ page }) => {
+  await page.goto('./');
+  const current = page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'ofcourse AI' }) });
+  await expect(current.locator('.when')).toContainText('Present');
+  await expect(current.locator('.length')).toHaveCount(0);
+});
+
 test('a promotion stacks on phones and stays on one line on wide screens and paper', async ({ page }) => {
   await page.goto('./');
   const roles = page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'Alteryx' }) }).locator('.role');
@@ -350,6 +373,16 @@ test('every belt is the same size, with its date beside its name', async ({ page
   await expect(current.getByText('Training Grounds')).toBeHidden();
 });
 
+test('the last updated time shows on the page and on paper', async ({ page }) => {
+  await page.goto('./');
+  const updated = page.getByRole('contentinfo').getByText(/^Last updated \d{1,2} \w+ \d{4}.*\d:\d\d/);
+  await expect(updated).toBeVisible();
+  const built = Date.parse(await updated.locator('time').getAttribute('datetime'));
+  expect(Math.abs(Date.now() - built)).toBeLessThan(60 * 60 * 1000);
+  await page.emulateMedia({ media: 'print' });
+  await expect(updated).toBeVisible();
+});
+
 test('paper gets a selection', async ({ page }) => {
   await page.goto('./');
   const tableTennis = page.getByRole('heading', { name: 'Table tennis' });
@@ -370,15 +403,14 @@ test('durations', () => {
   expect(duration('2013-12', '2014-02')).toBe('3 months');
 
   expect(duration('2019-01', '2020-12')).toBe('2 years');
-  expect(duration('2026-01', null, new Date(2026, 0, 15))).toBe('1 month');
-  expect(duration('2026-01', null, new Date(2026, 1, 15))).toBe('2 months');
+  expect(duration('2026-01', '2026-01')).toBe('1 month');
 });
 
 test('styles and scripts change address with their content', async ({ page }) => {
   const requested = [];
   page.on('request', (request) => requested.push(request.url()));
   await page.goto('./', { waitUntil: 'networkidle' });
-  for (const file of ['styles.css', 'main.js', 'duration.js']) {
+  for (const file of ['styles.css', 'main.js']) {
     const urls = requested.filter((url) => url.includes(`/${file}`));
     expect(urls).toHaveLength(1);
     expect(urls[0]).toMatch(/\?v=[0-9a-f]{10}$/);

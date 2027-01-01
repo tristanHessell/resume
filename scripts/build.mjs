@@ -15,8 +15,7 @@ const versioned = (name, content) =>
   `${name}?v=${createHash('sha256').update(content).digest('hex').slice(0, 10)}`;
 const source = (name) => readFile(new URL(`src/${name}`, root), 'utf8');
 const styles = await source('styles.css');
-const script = (await source('main.js'))
-  .replace('./duration.js', versioned('./duration.js', await source('duration.js')));
+const script = await source('main.js');
 
 const esc = (value) =>
   String(value).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -39,6 +38,11 @@ const logo = (file) =>
 // Not decorative: the heading next to it names the sport, not the gym.
 const gymLogo = (g) =>
   `<img class="logo wide" src="logos/${esc(g.logo)}" alt="${esc(g.name)}" width="790" height="298">`;
+
+// Web only. Holds its place at the top until there is a photo to show.
+const photo = resume.photo
+  ? `<img class="photo web-only" src="${esc(resume.photo)}" alt="${esc(resume.name)}" width="192" height="192">`
+  : '<p class="photo web-only">Photo to-do</p>';
 
 const highlights = (items) =>
   items?.length ? `<ul class="highlights">${list(items, (h) => `<li>${esc(h)}</li>`)}</ul>` : '';
@@ -74,7 +78,7 @@ const job = (j) => {
         <div class="entry">
           <h4>${promotions(j.roles)}</h4>
           <p class="when">${dates({ start, end })}
-            <span class="length"${end ? '' : ` data-since="${esc(start)}"`}>${duration(start, end)}</span>
+            ${end ? `<span class="length">${duration(start, end)}</span>` : ''}
           </p>
           ${highlights(j.roles.flatMap((r) => r.highlights ?? []))}
           ${more(j.roles.flatMap((r) => r.more ?? []), j.company)}
@@ -133,7 +137,7 @@ const belt = (b) => `
           <li>
             <span class="belt" data-belt="${esc(b.belt.toLowerCase())}" aria-hidden="true"></span>
             <span class="belt-name">${esc(b.belt)} belt</span>
-            ${b.date ? `<span class="when">${time(b.date)}</span>` : ''}
+            ${b.date ? `<span class="when">${/^\d/.test(b.date) ? time(b.date) : esc(b.date)}</span>` : ''}
             ${b.gym ? `<span class="gym">${esc(b.gym)}</span>` : ''}
           </li>`;
 
@@ -162,6 +166,13 @@ const sport = (s) => `
           ${more(s.more, s.name)}
         </div>` : `${highlights(s.highlights)}${more(s.more, s.name)}`}
       </article>`;
+
+// Every change is published by a build, so the build time is the last update.
+const now = new Date();
+const updated = new Intl.DateTimeFormat('en-AU', {
+  day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit',
+  timeZone: 'Australia/Sydney', timeZoneName: 'short',
+}).format(now);
 
 const html = `<!doctype html>
 <html lang="en-AU">
@@ -201,6 +212,7 @@ const html = `<!doctype html>
       <input type="checkbox" role="switch" aria-label="Dark theme">
       <span class="track">${icons['sun.svg']}${icons['moon.svg']}</span>
     </label>
+    ${photo}
     <h1>${esc(resume.name)}</h1>
     <p class="headline">${esc(resume.headline)}, ${esc(resume.location)}</p>
     <p class="summary">${esc(resume.summary)}</p>
@@ -236,7 +248,10 @@ const html = `<!doctype html>
         </div>
       </article>`)}
     </section>
-  </main>${card}
+  </main>
+  <footer>
+    <p>Last updated <time datetime="${now.toISOString()}">${esc(updated)}</time></p>
+  </footer>${card}
 </body>
 </html>
 `;
@@ -246,9 +261,8 @@ await mkdir(dist, { recursive: true });
 await writeFile(new URL('index.html', dist), html);
 await writeFile(new URL('styles.css', dist), styles);
 await writeFile(new URL('main.js', dist), script);
-for (const file of ['duration.js', 'favicon.svg']) {
-  await cp(new URL(`src/${file}`, root), new URL(file, dist));
-}
+await cp(new URL('src/favicon.svg', root), new URL('favicon.svg', dist));
+if (resume.photo) await cp(new URL(`src/${resume.photo}`, root), new URL(resume.photo, dist));
 await cp(new URL('src/logos/', root), new URL('logos/', dist), { recursive: true });
 const font = new URL('node_modules/@fontsource-variable/atkinson-hyperlegible-next/', root);
 await cp(new URL('files/atkinson-hyperlegible-next-latin-wght-normal.woff2', font), new URL('font.woff2', dist));

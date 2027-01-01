@@ -9,8 +9,6 @@ export async function renderFiles(dist, pdf) {
     const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, colorScheme: 'light' });
     await page.goto(new URL('index.html', dist).href);
 
-    // How long the current role has lasted would go stale in a saved file.
-    await page.addStyleTag({ content: '@media print { [data-since] { display: none; } }' });
     const file = await page.pdf({ path: path(pdf), format: 'A4', tagged: true });
     const pages = file.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length;
     if (pages !== 1) {

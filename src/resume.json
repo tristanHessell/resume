@@ -3,6 +3,7 @@
   "url": "https://tristanhessell.github.io/resume/",
   "headline": "Lead AI Product Consultant",
   "location": "Sydney, Australia",
+  "photo": null,
   "summary": "AI product consultant with a background in engineering management and building legal and analytics software.",
   "links": [
     { "label": "LinkedIn", "icon": "linkedin.svg", "url": "https://www.linkedin.com/in/tristan-hessell/" },
@@ -15,8 +16,9 @@
     {
       "company": "ofcourse AI",
       "logo": "ofcourse.svg",
+      "about": "To-do",
       "roles": [
-        { "title": "Lead AI Product Consultant", "start": "2026-11", "end": null, "highlights": [] }
+        { "title": "Lead AI Product Consultant", "start": "2026-11", "end": null, "highlights": ["To-do"], "more": ["To-do"] }
       ]
     },
     {
@@ -24,7 +26,7 @@
       "logo": "alteryx.svg",
       "about": "Analytics software. Joined through its acquisition of Hyper Anna.",
       "roles": [
-        { "title": "Senior Software Engineering Manager", "start": "2025-03", "end": "2026-12", "highlights": [] },
+        { "title": "Senior Software Engineering Manager", "start": "2025-03", "end": "2026-12", "highlights": ["To-do"], "more": ["To-do"] },
         { "title": "Software Engineering Manager", "start": "2021-10", "end": "2025-03", "highlights": [] }
       ]
     },
@@ -33,7 +35,7 @@
       "logo": "hyper-anna.svg",
       "about": "Sydney analytics startup, acquired by Alteryx in October 2021.",
       "roles": [
-        { "title": "Senior Software Engineer", "start": "2020-07", "end": "2021-10", "highlights": [] }
+        { "title": "Senior Software Engineer", "start": "2020-07", "end": "2021-10", "highlights": ["To-do"], "more": ["To-do"] }
       ]
     },
     {
@@ -55,26 +57,29 @@
     {
       "company": "IR",
       "logo": "ir.svg",
+      "about": "To-do",
       "roles": [
-        { "title": "Software Engineer", "start": "2015-02", "end": "2016-07", "highlights": [] }
+        { "title": "Software Engineer", "start": "2015-02", "end": "2016-07", "highlights": ["To-do"], "more": ["To-do"] }
       ]
     },
     {
       "company": "Curtin University",
       "logo": "curtin.svg",
+      "about": "To-do",
       "roles": [
         { "title": "Sessional Academic", "start": "2014-02", "end": "2014-11", "highlights": [
           "Tutored Computing Department units including Object Oriented Programming Design, Requirements Engineering, Software Engineering and Testing, and Database Systems."
-        ] }
+        ], "more": ["To-do"] }
       ]
     },
     {
       "company": "Pawsey Supercomputing Centre",
       "logo": "pawsey.png",
+      "about": "To-do",
       "roles": [
         { "title": "Research Intern", "start": "2013-12", "end": "2014-02", "highlights": [
           "Laid the foundations for further research into visualising how collaborative documents evolve."
-        ] }
+        ], "more": ["To-do"] }
       ]
     }
   ],
@@ -87,10 +92,10 @@
       "gym": { "name": "Training Grounds", "logo": "training-grounds.png" },
       "belts": [
         { "belt": "Black", "gym": "Training Grounds, Sydney, NSW", "date": "2022" },
-        { "belt": "Brown", "gym": "Training Grounds, Sydney, NSW", "date": null },
-        { "belt": "Purple", "gym": "Legion 13, Perth, WA", "date": null },
-        { "belt": "Blue", "gym": "Legion 13, Perth, WA", "date": null },
-        { "belt": "White", "gym": "Legion 13, Perth, WA", "date": null }
+        { "belt": "Brown", "gym": "Training Grounds, Sydney, NSW", "date": "To-do" },
+        { "belt": "Purple", "gym": "Legion 13, Perth, WA", "date": "To-do" },
+        { "belt": "Blue", "gym": "Legion 13, Perth, WA", "date": "To-do" },
+        { "belt": "White", "gym": "Legion 13, Perth, WA", "date": "To-do" }
       ],
       "highlights": []
     },
