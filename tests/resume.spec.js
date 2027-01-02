@@ -405,7 +405,7 @@ test('a promotion stacks on phones and stays on one line on wide screens and pap
 test('every belt is the same size, with its date beside its name', async ({ page }) => {
   await page.goto('./');
   const current = page.locator('.current-belt');
-  await expect(current).toContainText(/Black belt\s*2022\s*Training Grounds, Sydney, NSW/);
+  await expect(current).toContainText(/Black belt\s*Dec 2023\s*Training Grounds, Sydney, NSW/);
   await page.getByText('Earlier belts').click();
   for (const width of [320, 1440]) {
     await page.setViewportSize({ width, height: 800 });

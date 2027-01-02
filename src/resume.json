@@ -93,7 +93,7 @@
       "end": null,
       "gym": { "name": "Training Grounds", "logo": "training-grounds.png" },
       "belts": [
-        { "belt": "Black", "gym": "Training Grounds, Sydney, NSW", "date": "2022" },
+        { "belt": "Black", "gym": "Training Grounds, Sydney, NSW", "date": "2023-12" },
         { "belt": "Brown", "gym": "Training Grounds, Sydney, NSW", "date": "To-do" },
         { "belt": "Purple", "gym": "Legion 13, Perth, WA", "date": "To-do" },
         { "belt": "Blue", "gym": "Legion 13, Perth, WA", "date": "To-do" },
