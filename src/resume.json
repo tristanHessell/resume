@@ -89,15 +89,15 @@
     {
       "name": "Brazilian Jiu-Jitsu",
       "role": "Coach",
-      "start": "2020",
+      "start": "2021",
       "end": null,
       "gym": { "name": "Training Grounds", "logo": "training-grounds.png" },
       "belts": [
-        { "belt": "Black", "gym": "Training Grounds, Sydney, NSW", "date": "2022" },
-        { "belt": "Brown", "gym": "Training Grounds, Sydney, NSW", "date": "To-do" },
-        { "belt": "Purple", "gym": "Legion 13, Perth, WA", "date": "To-do" },
-        { "belt": "Blue", "gym": "Legion 13, Perth, WA", "date": "To-do" },
-        { "belt": "White", "gym": "Legion 13, Perth, WA", "date": "To-do" }
+        { "belt": "Black", "gym": "Training Grounds, Sydney, NSW", "date": "2023-12" },
+        { "belt": "Brown", "gym": "Training Grounds, Sydney, NSW", "date": "2021-06" },
+        { "belt": "Purple", "gym": "Legion 13, Perth, WA", "date": "2014-09" },
+        { "belt": "Blue", "gym": "Legion 13, Perth, WA", "date": "2011-11" },
+        { "belt": "White", "gym": "Legion 13, Perth, WA", "date": "2010-06" }
       ],
       "highlights": []
     },
