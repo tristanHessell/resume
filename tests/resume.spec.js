@@ -324,6 +324,23 @@ test('link previews point at a real image of the stated size', async ({ page, re
   expect(String(png.readUInt32BE(20))).toBe(await og('image:height'));
 });
 
+test('structured data describes the person, without the email address', async ({ page }) => {
+  await page.goto('./');
+  const text = await page.locator('script[type="application/ld+json"]').textContent();
+  const { '@type': type, mainEntity: person } = JSON.parse(text);
+  expect(type).toBe('ProfilePage');
+  expect(person).toMatchObject({
+    '@type': 'Person',
+    name: 'Tristan Hessell',
+    jobTitle: 'Lead AI Product Consultant',
+    worksFor: { name: 'ofcourse AI' },
+    alumniOf: [{ name: 'Curtin University' }],
+  });
+  expect(person.sameAs).toContain('https://www.linkedin.com/in/tristan-hessell/');
+  expect(text).not.toContain('@gmail.com');
+  expect(text).not.toMatch(/to-do/i);
+});
+
 test('the PDF downloads', async ({ page }) => {
   await page.goto('./');
   const downloading = page.waitForEvent('download');
@@ -336,6 +353,7 @@ test('the PDF downloads', async ({ page }) => {
 test('profile links are icons on screen and show their address on paper', async ({ page }) => {
   await page.goto('./');
   const links = [
+    ['Email', 'mailto:tristan.hessell@gmail.com', 'tristan.hessell@gmail.com'],
     ['LinkedIn', 'https://www.linkedin.com/in/tristan-hessell/', 'linkedin.com/in/tristan-hessell'],
     ['GitHub', 'https://github.com/tristanhessell', 'github.com/tristanhessell'],
     ['Website', 'https://tristanhessell.github.io/', 'tristanhessell.github.io'],
