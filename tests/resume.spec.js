@@ -225,7 +225,7 @@ for (const width of [320, 1440]) {
       await toggle.click();
       await expect(earlier).toContainText([
         /Brown belt\s*Jun 2021\s*Training Grounds, Sydney, NSW/, /Purple belt\s*Sep 2014\s*Legion 13, Perth, WA/,
-        /Blue belt\s*Nov 2011\s*Legion 13, Perth, WA/, /White belt\s*To-do\s*Legion 13, Perth, WA/,
+        /Blue belt\s*Nov 2011\s*Legion 13, Perth, WA/, /White belt\s*Jun 2010\s*Legion 13, Perth, WA/,
       ]);
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
